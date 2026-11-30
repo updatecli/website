@@ -46,6 +46,7 @@ policies:
       automerge: true
 
   - name: NPM autodiscovery
+    id: autodiscovery_npm
     policy: ghcr.io/updatecli/policies/npm/autodiscovery:0.13.0@sha256:a6ae41383d6e0ebd8a139b44f441134b9a6e881aa30393e1298529d73df27d83
     values:
       - updatecli/values.d/scm.yaml
@@ -54,6 +55,19 @@ policies:
       groupby: individual
       spec:
         ignoreversionconstraints: true
+        tracks:
+          - name: patch
+            versionfilter:
+              kind: semver
+              pattern: patch
+          - name: minor
+            versionfilter:
+              kind: semver
+              pattern: minoronly
+          - name: major
+            versionfilter:
+              kind: semver
+              pattern: majoronly
 
   - name: NPM vulnerability
     id: npm_vulnerability
