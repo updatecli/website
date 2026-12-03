@@ -6698,7 +6698,7 @@
                                             "type": "string"
                                         },
                                         "type": "array",
-                                        "description": "\"labels\" defines the repository labels added to the pull request.\n\ndefault:\n  empty\n\nremark:\n  * the labels must already exist on the repository. Other labels are ignored."
+                                        "description": "\"labels\" defines the repository labels added to the pull request.\n\ndefault:\n  empty\n\nremark:\n  * labels missing from the repository are created, unless \"forcelabelcreation\" is false,\n    in which case they are ignored."
                                     },
                                     "draft": {
                                         "type": "boolean",
