@@ -88,7 +88,7 @@ policies:
       - updatecli/values.d/scm.yaml
 
   - name: Handle Updatecli version in GitHub action
-    policy: ghcr.io/updatecli/policies/updatecli/githubaction:0.10.0@sha256:666a807c7e1f260fa3d9357fd2b60c57f5dedbd6f29f97b6f82d882ed4058608
+    policy: ghcr.io/updatecli/policies/updatecli/githubaction:0.11.0@sha256:c0874fc70f7ce7061809f28f6b3a0c044d140c1e104535864e4d4efea2550452
     values:
       - updatecli/values.d/scm.yaml
     valuesinline:
