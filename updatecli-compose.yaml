@@ -24,7 +24,7 @@ policies:
 
   - name: Handle HUGO version in netlify
     id: netlify_hugo
-    policy: ghcr.io/updatecli/policies/hugo/netlify:0.11.0@sha256:7a01a6b7a63ecb93b55becfe82ec20e3e5093645cdcd5ca2f7c1e4532e70ceb5
+    policy: ghcr.io/updatecli/policies/hugo/netlify:0.12.0@sha256:17358a58679b71d9201d513dcae55df3878f0bf76f67d01dfeca90f53446efbd
     values:
       - updatecli/values.d/scm.yaml
     valuesinline:
