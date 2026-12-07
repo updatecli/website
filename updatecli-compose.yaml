@@ -39,7 +39,7 @@ policies:
 
   - name: Handle NPM version in netlify
     id: netlify_npm
-    policy: ghcr.io/updatecli/policies/npm/netlify:0.12.0@sha256:4ac30401a48a314ca203c9890d885a3fe12588da2f951f70fbbe8a33e12399f2
+    policy: ghcr.io/updatecli/policies/npm/netlify:0.13.0@sha256:6e35486bcb5e8824aa7d58c675db0a04711388db79f780af193f9fb020868b38
     values:
       - updatecli/values.d/scm.yaml
     valuesinline:
