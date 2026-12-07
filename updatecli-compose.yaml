@@ -31,7 +31,7 @@ policies:
       automerge: true
 
   - name: Handle HUGO version in GitHub action
-    policy: ghcr.io/updatecli/policies/hugo/githubaction:0.12.0@sha256:0178e0dd1072ffe8d358123eae1561740af127955a1a051e447e03666a1f9f78
+    policy: ghcr.io/updatecli/policies/hugo/githubaction:0.13.0@sha256:7b0b9437629af65069a210ddbd542ea0c139c7eeffda9d9af3a2a752c3b7ac73
     values:
       - updatecli/values.d/scm.yaml
     valuesinline:
