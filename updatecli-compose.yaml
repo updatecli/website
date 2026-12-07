@@ -71,7 +71,7 @@ policies:
 
   - name: NPM vulnerability
     id: npm_vulnerability
-    policy: ghcr.io/updatecli/policies/npm/autodiscovery:0.13.0@sha256:a6ae41383d6e0ebd8a139b44f441134b9a6e881aa30393e1298529d73df27d83
+    policy: ghcr.io/updatecli/policies/npm/autodiscovery:0.14.0@sha256:2aef5dddb05c1ad34b6c333a38ca8c74917c8e6b32a68c38e0b0ec416bfe671c
     valuesinline:
       pipelineid: "npm_vulnerability"
       groupby: individual
