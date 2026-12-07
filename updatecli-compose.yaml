@@ -15,7 +15,7 @@ policies:
 
   - name: Handle Nodejs version in Netlify
     id: netlify_nodejs
-    policy: ghcr.io/updatecli/policies/nodejs/netlify:0.11.0@sha256:d6b558c5cec0068885b84c3dcbd0cb2e297a8a14d6f909ceb28c5a27e12d7baa
+    policy: ghcr.io/updatecli/policies/nodejs/netlify:0.12.0@sha256:d5060b8df24cf80688bd4a41e0921d4a22dfe266859fcab322bec2119878edde
     values:
       - updatecli/values.d/scm.yaml
     valuesinline:
