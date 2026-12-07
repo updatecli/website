@@ -4261,6 +4261,10 @@
                                     "type": "boolean",
                                     "description": "\"ignoreversionconstraints\" defines whether the version constraints set in package.json are ignored.\n\nWhen true, a package declared with a version constraint is updated to the latest version\naccepted by \"versionfilter\", instead of the latest version accepted by the constraint.\n\ndefault:\n  false\n\nremark:\n  * when true and \"versionfilter\" is set, Updatecli converts the constraint to a version\n    so \"versionfilter\" can select the next patch, minor or major version. A complex constraint,\n    such as \"\u003e=1.0.0 \u003c2.0.0\", is converted to the first version it holds, 1.0.0 in this example.\n  * it cannot be combined with \"vulnerability\"."
                                 },
+                                "allowdeprecatedversion": {
+                                    "type": "boolean",
+                                    "description": "\"allowdeprecatedversion\" includes deprecated versions when selecting routine npm updates.\nThe package version constraint and release age still apply according to their settings.\nIf every release is deprecated, all releases remain candidates with either setting.\n\ndefault:\n  false"
+                                },
                                 "npmrcpath": {
                                     "type": "string",
                                     "description": "\"npmrcpath\" defines the path of the .npmrc file used by every discovered package.\n\nremark:\n  * it is propagated to the generated npm resources."
@@ -6699,6 +6703,10 @@
                                         },
                                         "type": "array",
                                         "description": "\"labels\" defines the repository labels added to the pull request.\n\ndefault:\n  empty\n\nremark:\n  * labels missing from the repository are created, unless \"forcelabelcreation\" is false,\n    in which case they are ignored."
+                                    },
+                                    "forcelabelcreation": {
+                                        "type": "boolean",
+                                        "description": "\"forcelabelcreation\" defines whether labels listed in \"labels\" are created on the repository when they don't already exist.\n\ndefault:\n  true\n\nremark:\n  * set it to false to only add labels that already exist on the repository.\n  * created labels get a neutral color and a description saying Updatecli created them,\n    both can be changed on GitHub afterwards.\n  * the token must be allowed to create labels on the repository,\n    otherwise the missing labels are skipped with a warning."
                                     },
                                     "draft": {
                                         "type": "boolean",
@@ -15243,6 +15251,10 @@
                                         "additionalProperties": false,
                                         "type": "object",
                                         "description": "\"versionfilter\" defines the version pattern and its kind, such as \"regex\", \"semver\" or \"latest\".\n\ncompatible:\n  * source\n\ndefault:\n  latest\n\nremark:\n  * with the kind \"latest\", the version is the \"latest\" dist-tag of the package."
+                                    },
+                                    "allowdeprecatedversion": {
+                                        "type": "boolean",
+                                        "description": "\"allowdeprecatedversion\" includes deprecated releases in the list of candidate versions.\nIf every release is deprecated, all releases remain candidates with either setting.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false"
                                     },
                                     "npmrcpath": {
                                         "type": "string",
@@ -25598,6 +25610,10 @@
                                         "additionalProperties": false,
                                         "type": "object",
                                         "description": "\"versionfilter\" defines the version pattern and its kind, such as \"regex\", \"semver\" or \"latest\".\n\ncompatible:\n  * source\n\ndefault:\n  latest\n\nremark:\n  * with the kind \"latest\", the version is the \"latest\" dist-tag of the package."
+                                    },
+                                    "allowdeprecatedversion": {
+                                        "type": "boolean",
+                                        "description": "\"allowdeprecatedversion\" includes deprecated releases in the list of candidate versions.\nIf every release is deprecated, all releases remain candidates with either setting.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false"
                                     },
                                     "npmrcpath": {
                                         "type": "string",
@@ -36349,6 +36365,10 @@
                                         "additionalProperties": false,
                                         "type": "object",
                                         "description": "\"versionfilter\" defines the version pattern and its kind, such as \"regex\", \"semver\" or \"latest\".\n\ncompatible:\n  * source\n\ndefault:\n  latest\n\nremark:\n  * with the kind \"latest\", the version is the \"latest\" dist-tag of the package."
+                                    },
+                                    "allowdeprecatedversion": {
+                                        "type": "boolean",
+                                        "description": "\"allowdeprecatedversion\" includes deprecated releases in the list of candidate versions.\nIf every release is deprecated, all releases remain candidates with either setting.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false"
                                     },
                                     "npmrcpath": {
                                         "type": "string",
