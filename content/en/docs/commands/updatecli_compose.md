@@ -36,4 +36,5 @@ compose executes specific Updatecli compose tasks such as diff or apply
 * [updatecli compose apply](/docs/commands/updatecli_compose_apply)	 - apply checks and apply changes defined by the compose file
 * [updatecli compose diff](/docs/commands/updatecli_compose_diff)	 - diff show changes defined by the compose file
 * [updatecli compose show](/docs/commands/updatecli_compose_show)	 - show manifest(s) defined by the compose file that should be executed
+* [updatecli compose validate](/docs/commands/updatecli_compose_validate)	 - validate a compose file and the manifests of its policies
 

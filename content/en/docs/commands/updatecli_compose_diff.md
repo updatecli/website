@@ -31,6 +31,7 @@ updatecli compose diff [flags]
   -h, --help                             help for diff
       --ignored-policy-ids stringArray   Filter policies to ignore by their policy IDs, accepted as a comma separated list
       --labels stringArray               Filter pipelines to apply by their labels, accepted as a comma separated list (key:value)
+      --local-checkout                   Every scm describing the git repository of the current directory, as one of its git remotes tells, reads its local checkout, uncommitted changes included, instead of a fresh clone. The branch is ignored. Other scms are cloned as usual. No report is published to Udash
       --only-policy-ids stringArray      Filter policies to apply by their policy IDs, accepted as a comma separated list
       --pipeline-ids stringArray         Filter pipelines to apply by their IDs, accepted a comma separated list
       --relative-paths string            What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")

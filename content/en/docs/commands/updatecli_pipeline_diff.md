@@ -30,6 +30,7 @@ updatecli pipeline diff NAME[:TAG|@DIGEST] [flags]
       --export-report-to-yaml       Export pipeline reports to YAML files
   -h, --help                        help for diff
       --labels stringArray          Filter pipelines to apply by their labels, accepted as a comma separated list (key:value)
+      --local-checkout              Every scm describing the git repository of the current directory, as one of its git remotes tells, reads its local checkout, uncommitted changes included, instead of a fresh clone. The branch is ignored. Other scms are cloned as usual. No report is published to Udash
       --pipeline-ids stringArray    Filter pipelines to apply by their pipeline IDs, accepted a comma separated list
       --relative-paths string       What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")
       --secrets stringArray         Sets Sops secrets file uses for templating
