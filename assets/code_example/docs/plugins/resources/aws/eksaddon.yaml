@@ -1,0 +1,32 @@
+sources:
+  k8s:
+    kind: aws/eksversion
+    spec:
+      region: us-east-2
+      status: standard
+
+  # Latest vpc-cni version compatible with the Kubernetes version above
+  vpccni:
+    kind: aws/eksaddon
+    spec:
+      region: us-east-2
+      addon: vpc-cni
+      kubernetesversion: '{{ source "k8s" }}'
+
+  # Default coredns version for Kubernetes 1.35
+  coredns:
+    kind: aws/eksaddon
+    spec:
+      region: us-east-2
+      addon: coredns
+      kubernetesversion: "1.35"
+      defaultonly: true
+
+targets:
+  vpccni:
+    name: Bump vpc-cni add-on version
+    kind: hcl
+    sourceid: vpccni
+    spec:
+      file: eks.tf
+      path: resource.aws_eks_addon.vpc_cni.addon_version

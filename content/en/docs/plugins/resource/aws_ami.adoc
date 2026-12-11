@@ -165,59 +165,9 @@ the tag value.
 
 == Authentication
 
-Different mechanisms can be used to authenticate with AWS API. They are applied in the following order.
+include::content/en/docs/plugins/_awsAuth.adoc[]
 
-. xref:_environment_variables[Environment Variables]
-. xref:_shared_credentials_file[Shared Credentials Files]
-. xref:_updatecli_configuration[Updatecli configuration]
-
-=== Environment Variables
-
-updatecli retrieves credentials from the environment variables.
-
-Environment variables used:
-
-* Access Key ID: `AWS_ACCESS_KEY_ID` or `AWS_ACCESS_KEY`
-* Secret Access Key: `AWS_SECRET_ACCESS_KEY` or `AWS_SECRET_KEY`
-
-=== Shared Credentials File
-
-updatecli can retrieve credentials from the AWS cli credential file.
-By default, it looks for the file location into `AWS_SHARED_CREDENTIALS_FILE` env variable, otherwise it fall back to the current user's home directory.
-
-* Linux/OSX: "$HOME/.aws/credentials"
-* Windows:   "%USERPROFILE%\.aws\credentials"
-
-The AWS "profile" used is defined by the environment variable `AWS_PROFILE` and fallback to "default" if not defined.
-
-=== Updatecli configuration
-
-Credentials can be provided directly in the manifest with `accesskey` and `secretkey`:
-
-.updatecli configuration
-[source,yaml]
-----
-kind: aws/ami
-name: resource to manipulate aws ami id
-spec:
-  accesskey: '{{ requiredEnv "AWS_ACCESS_KEY_ID" }}'
-  secretkey: '{{ requiredEnv "AWS_SECRET_ACCESS_KEY" }}'
-  filters:
-    - name: "name"
-      values: "image name"
-----
-
-[WARNING]
-====
-The names are `accesskey` and `secretkey`, with no underscore. Earlier versions of this page showed `access_key` and `secret_key`, which do not match any field.
-
-Unknown keys in a `spec` are **silently ignored** rather than rejected, so a misspelled credential does not raise an error, Updatecli simply falls back to the environment or the shared credentials file, and you get an `AuthFailure` from AWS that looks like a permissions problem:
-
-[source,text]
-----
-AWS API Error - Code: AuthFailure, Message: AWS was not able to validate the provided access credentials
-----
-====
+NOTE: Earlier versions of this page showed `access_key` and `secret_key`, which do not match any field. Use `accesskey` and `secretkey`.
 
 === IAM Policy
 

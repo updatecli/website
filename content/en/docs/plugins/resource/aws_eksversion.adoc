@@ -1,0 +1,85 @@
+---
+title: "Amazon EKS version"
+description: "Find the latest Amazon EKS Kubernetes version, or check that a version is still supported"
+lead: "kind: aws/eksversion"
+date: 2026-12-11T10:00:00+01:00
+lastmod: 2026-12-11T10:00:00+01:00
+draft: false
+images: []
+menu:
+  docs:
+    parent: "plugin-resource"
+weight: 16
+toc: true
+plugins:
+  - source
+  - condition
+---
+// <!-- Required for asciidoctor -->
+:toc:
+// Set toclevels to be at least your hugo [markup.tableOfContents.endLevel] config key
+:toclevels: 4
+
+[cols="1^,1^,1^",options=header]
+|===
+| source | condition | target
+| &#10004; | &#10004; | &#10007;
+|===
+
+== Description
+
+The `aws/eksversion` resource queries the Amazon EKS link:https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeClusterVersions.html[DescribeClusterVersions] API for the Kubernetes versions EKS offers, such as `1.35`.
+
+**source**::
+Returns the version matching `versionfilter`, by default the latest one in standard or extended support.
+
+**condition**::
+Tests that a version is offered with the same `status` and `defaultonly` settings. It checks `version` if set, otherwise the source output, and fails with `no version to check: set "version" or use a source` when both are empty. An `scm` on the condition is ignored.
+
+**target**::
+Not supported. A target fails with `target not supported for the plugin aws/eksversion`.
+
+== Parameters
+
+{{< resourceparameters "sources" "aws/eksversion" >}}
+
+NOTE: Until the next schema update, the generated table above is empty for this resource. The parameters are:
+
+[cols="1,1,4",options=header]
+|===
+| Name | Stage | Description
+| `region` | all | AWS region to query. Default `us-east-1`.
+| `endpoint` | all | Overrides the EKS endpoint.
+| `accesskey`, `secretkey` | all | Static credentials, used only when both are set. See <<Authentication>>.
+| `status` | all | Restricts versions to one support status: `standard`, `extended` or `unsupported`. When unset, versions in standard and extended support are considered.
+| `defaultonly` | all | Restricts the result to the version EKS uses by default for new clusters.
+| `version` | condition | The version to check. Default: the source output.
+| `versionfilter` | source | Selects the version. Default `semver` with pattern `*`.
+|===
+
+`status` and `defaultonly` can't be set together, because the EKS API rejects requests combining them. Updatecli fails with `"status" and "defaultonly" can't be used together`. An unknown `status` fails with `invalid status "<value>", accepting one of 'standard', 'extended' or 'unsupported'`.
+
+=== Version Filter
+
+include::content/en/docs/plugins/_versionFilter.adoc[]
+
+== Authentication
+
+include::content/en/docs/plugins/_awsAuth.adoc[]
+
+The resource needs the IAM permission `eks:DescribeClusterVersions`.
+
+== Example
+
+[source,yaml]
+----
+# updatecli.yaml
+{{<include "assets/code_example/docs/plugins/resources/aws/eksversion.yaml">}}
+----
+
+== Links
+
+* link:/docs/plugins/resource/aws_eksaddon/[The `aws/eksaddon` resource]
+* link:/docs/plugins/resource/aws_eksami/[The `aws/eksami` resource]
+* link:/docs/core/versionfilter/["Version Filtering" page]
+* link:https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html[Amazon EKS Kubernetes versions]
