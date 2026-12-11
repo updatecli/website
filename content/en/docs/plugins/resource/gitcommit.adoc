@@ -3,7 +3,7 @@ title: "Git Commit"
 description: "Retrieve the latest commit hash of a Git branch, or check that a commit exists"
 lead: "kind: gitcommit"
 date: 2026-07-29T10:00:00+02:00
-lastmod: 2026-07-29T10:00:00+02:00
+lastmod: 2026-12-11T10:00:00+02:00
 draft: false
 images: []
 menu:
@@ -84,27 +84,12 @@ unknown Git working directory. Did you specify one of `spec.URL`, `scmid` or `sp
 
 == Example
 
-Pin a dependency to the exact commit currently at the tip of `main`:
+The sources read the latest commit from an attached scm, a Git URL and a local path. The conditions check that the source commit exists, and that a pinned hash exists with `disablesourceinput: true`. The target pins a workflow file to the commit currently at the tip of `main`.
 
 [source,yaml]
 ----
-sources:
-  latestCommit:
-    name: Get the latest commit of updatecli/updatecli
-    kind: gitcommit
-    spec:
-      url: https://github.com/updatecli/updatecli.git
-      branch: main
-
-targets:
-  pin:
-    name: Pin the action to that commit
-    kind: file
-    sourceid: latestCommit
-    spec:
-      file: .github/workflows/updatecli.yaml
-      matchpattern: 'updatecli/updatecli-action@([0-9a-f]{40})'
-      replacepattern: 'updatecli/updatecli-action@{{ source "latestCommit" }}'
+# updatecli.yaml
+{{<include "assets/code_example/docs/plugins/resources/gitcommit/updatecli.yaml">}}
 ----
 
 == Links
