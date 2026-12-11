@@ -8642,12 +8642,10 @@
                                 "$schema": "http://json-schema.org/draft-04/schema",
                                 "properties": {
                                     "accesskey": {
-                                        "type": "string",
-                                        "description": "\"accesskey\" defines the AWS access key used to authenticate.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * it is only used when \"secretkey\" is also set.\n  * when unset, the default AWS credential chain is used."
+                                        "type": "string"
                                     },
                                     "secretkey": {
-                                        "type": "string",
-                                        "description": "\"secretkey\" defines the AWS secret key used to authenticate.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * it is only used when \"accesskey\" is also set.\n  * when unset, the default AWS credential chain is used."
+                                        "type": "string"
                                     },
                                     "filters": {
                                         "items": {
@@ -8669,12 +8667,10 @@
                                         "description": "\"filters\" defines the list of filters used to select AMIs.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * at least one filter is required in a source.\n  * in a condition, when no \"image-id\" filter is set, the source output is used as the \"image-id\" filter.\n  * the accepted filter names are listed on\n    https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html\n\nexample:\n```\n  filters:\n    - name: \"name\"\n      values: \"ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*\"\n    - name: \"architecture\"\n      values: \"x86_64\"\n```"
                                     },
                                     "region": {
-                                        "type": "string",
-                                        "description": "\"region\" defines the AWS region used to look for AMIs.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  us-east-1\n\nexample:\n  * region: eu-west-1"
+                                        "type": "string"
                                     },
                                     "endpoint": {
-                                        "type": "string",
-                                        "description": "\"endpoint\" defines the AWS endpoint used to look for AMIs.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  https://ec2.\u003cregion\u003e.amazonaws.com"
+                                        "type": "string"
                                     },
                                     "dryrun": {
                                         "type": "boolean",
@@ -18749,12 +18745,10 @@
                                 "$schema": "http://json-schema.org/draft-04/schema",
                                 "properties": {
                                     "accesskey": {
-                                        "type": "string",
-                                        "description": "\"accesskey\" defines the AWS access key used to authenticate.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * it is only used when \"secretkey\" is also set.\n  * when unset, the default AWS credential chain is used."
+                                        "type": "string"
                                     },
                                     "secretkey": {
-                                        "type": "string",
-                                        "description": "\"secretkey\" defines the AWS secret key used to authenticate.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * it is only used when \"accesskey\" is also set.\n  * when unset, the default AWS credential chain is used."
+                                        "type": "string"
                                     },
                                     "filters": {
                                         "items": {
@@ -18776,12 +18770,10 @@
                                         "description": "\"filters\" defines the list of filters used to select AMIs.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * at least one filter is required in a source.\n  * in a condition, when no \"image-id\" filter is set, the source output is used as the \"image-id\" filter.\n  * the accepted filter names are listed on\n    https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html\n\nexample:\n```\n  filters:\n    - name: \"name\"\n      values: \"ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*\"\n    - name: \"architecture\"\n      values: \"x86_64\"\n```"
                                     },
                                     "region": {
-                                        "type": "string",
-                                        "description": "\"region\" defines the AWS region used to look for AMIs.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  us-east-1\n\nexample:\n  * region: eu-west-1"
+                                        "type": "string"
                                     },
                                     "endpoint": {
-                                        "type": "string",
-                                        "description": "\"endpoint\" defines the AWS endpoint used to look for AMIs.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  https://ec2.\u003cregion\u003e.amazonaws.com"
+                                        "type": "string"
                                     },
                                     "dryrun": {
                                         "type": "boolean",
@@ -29252,12 +29244,10 @@
                                 "$schema": "http://json-schema.org/draft-04/schema",
                                 "properties": {
                                     "accesskey": {
-                                        "type": "string",
-                                        "description": "\"accesskey\" defines the AWS access key used to authenticate.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * it is only used when \"secretkey\" is also set.\n  * when unset, the default AWS credential chain is used."
+                                        "type": "string"
                                     },
                                     "secretkey": {
-                                        "type": "string",
-                                        "description": "\"secretkey\" defines the AWS secret key used to authenticate.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * it is only used when \"accesskey\" is also set.\n  * when unset, the default AWS credential chain is used."
+                                        "type": "string"
                                     },
                                     "filters": {
                                         "items": {
@@ -29279,12 +29269,10 @@
                                         "description": "\"filters\" defines the list of filters used to select AMIs.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * at least one filter is required in a source.\n  * in a condition, when no \"image-id\" filter is set, the source output is used as the \"image-id\" filter.\n  * the accepted filter names are listed on\n    https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html\n\nexample:\n```\n  filters:\n    - name: \"name\"\n      values: \"ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*\"\n    - name: \"architecture\"\n      values: \"x86_64\"\n```"
                                     },
                                     "region": {
-                                        "type": "string",
-                                        "description": "\"region\" defines the AWS region used to look for AMIs.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  us-east-1\n\nexample:\n  * region: eu-west-1"
+                                        "type": "string"
                                     },
                                     "endpoint": {
-                                        "type": "string",
-                                        "description": "\"endpoint\" defines the AWS endpoint used to look for AMIs.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  https://ec2.\u003cregion\u003e.amazonaws.com"
+                                        "type": "string"
                                     },
                                     "dryrun": {
                                         "type": "boolean",
