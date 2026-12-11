@@ -50,8 +50,8 @@ NOTE: This resource is newer than the JSON schema bundled with the website, so t
 | Name | Description
 | `url` | The repository to clone, e.g. `git@github.com:updatecli/updatecli.git` or `https://github.com/updatecli/updatecli.git`.
 | `path` | A local repository path to read instead of cloning.
-| `branch` | Source only. The branch whose latest commit is returned. Defaults to the repository's current `HEAD`.
-| `hash` | Condition only. The commit being checked. Defaults to the source output.
+| `branch` | Source only. The branch whose latest commit is returned. Defaults to the repository's current `HEAD`. The local branch is tried first, then `origin/<branch>`, without checking anything out.
+| `hash` | Condition only. The commit being checked, full or abbreviated. Defaults to the source output. Quote an all-digit hash, or YAML reads it as a number.
 | `depth` | Limits how many commits are fetched. `0`, the default, means no limit.
 | `username` / `password` | Credentials for the HTTP protocol.
 |===
