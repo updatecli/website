@@ -31,9 +31,14 @@ targets:
       file: e2e/updatecli.d/success.d/npm.yaml
       key: $.conditions.axios.spec.version
 
-# Actions such as gitlab/mergerequest is triggered if a target is updated.
+# Actions such as gitea/pullrequest is triggered if a target is updated.
 actions:
   default:
     kind: gitea/pullrequest
     scmid: gitea
     title: Bump axios version
+    spec:
+      mergemethod: squash
+      merge:
+        strategy: auto
+        deletebranch: false # set to true to delete the source branch after merge
