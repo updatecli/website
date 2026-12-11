@@ -14,8 +14,11 @@ the same time the same challenges are still there. Among those challenges, there
 **How do we find everything in a Git repository that is going out of date, and keep it current?**
 
 Over the years, different tools have tried to answer this question. Tools like Renovate or Dependabot can automatically detect outdated dependencies, custom scripts have been written forever to handle various kinds of updates, and yet we are still puzzled by the same challenge in 2026.
+
 I've been working on Updatecli for a few years now to help me maintain my Git repositories and handle complex update scenarios.
 [Updatecli](https://www.updatecli.io) is an open source declarative dependency manager. It reads a manifest that describes where a value comes from and which files contain it, then keeps those files up to date, for example by opening pull requests.
+
+## Can AI just do it?
 
 But now that we have AI, it offers impressive capabilities: it's fast and often right.
 
@@ -29,25 +32,76 @@ Depending on the model, it can even suggest creative solutions, but I am also fa
 2. AI costs money every time it runs. Every request is measured in tokens, and the cost of those tokens depends on the model used. Cheaper models tend to be dumb, which forces me to ask the same prompt multiple times until I get the information I need. Asking an agent to check all my repositories every day adds up quickly.
 3. AI doesn't know everything. It queries APIs and runs CLIs to retrieve information, the same way we were doing it long before AI became what it is today. It can do that on every run, but then it has to work out the same logic again and again.
 
+## AI writes the automation, Updatecli runs it
+
 I reached the conclusion that combining AI agents with existing CLI tools is the most reliable way I've found to answer my question.
-The AI agent writes the automation once, and Updatecli runs it every day.
+
+> The AI agent writes the automation once, and Updatecli runs it every day.
+
 Updatecli does what it does well: interacting with third-party APIs to retrieve various information in a deterministic way, and the result is a pull request I can review.
+
 Bonus point: it doesn't burn tokens every time it runs. I only pay for AI when a manifest is written or changed, not on every update.
+
 So I use an AI agent to analyse my Git repositories and suggest and maintain Updatecli manifests, and Updatecli checks what the agent writes with a dry run.
 This combines the two worlds.
 
-In that context, I took a few days to experiment and built an AI skill for Updatecli: https://github.com/updatecli/skills.
+```kroki {type=mermaid}
+%%{init: {"theme": "base", "flowchart": {"curve": "basis", "padding": 14, "htmlLabels": false}, "themeVariables": {"fontFamily": "arial", "fontSize": "15px", "lineColor": "#8c96a3", "textColor": "#5b6573", "edgeLabelBackground": "#f4f9ff", "clusterBkg": "#f4f9ff", "clusterBorder": "#b9c7d6", "titleColor": "#1b1f24"}, "themeCSS": "text, span, p { font-family: Arial, Helvetica, sans-serif !important; } .edgeLabel rect, .labelBkg { fill: #f4f9ff !important; opacity: 1 !important; }"}}%%
+flowchart LR
+  subgraph once["Once, with AI"]
+    direction TB
+    agent{{"AI agent<br/>scan · add · audit"}}
+    manifest@{ shape: doc, label: "Updatecli<br/>manifests" }
+    agent -->|writes| manifest
+    manifest -.->|dry run| agent
+  end
+  subgraph daily["Every day in CI, deterministic"]
+    direction TB
+    apis[("Registries, GitHub<br/>and other APIs")]
+    updatecli(["Updatecli"])
+    pr(["Pull request<br/>I review"])
+    apis -->|versions| updatecli
+    updatecli ==>|opens| pr
+  end
+  once ==>|runs| daily
+  classDef ai fill:#0e6e99,stroke:#0a5575,color:#ffffff
+  classDef file fill:#ffffff,stroke:#0e6e99,color:#1b1f24
+  classDef engine fill:#0b7a55,stroke:#095e42,color:#ffffff,font-weight:bold
+  classDef ext fill:#ffffff,stroke:#8c96a3,color:#1b1f24
+  classDef review fill:#ffc857,stroke:#915806,color:#1b1f24,font-weight:bold
+  class agent ai
+  class manifest file
+  class updatecli engine
+  class apis ext
+  class pr review
+```
+
+## An AI skill for Updatecli
+
+In that context, I took a few days to experiment and built an AI skill for Updatecli: [updatecli/skills](https://github.com/updatecli/skills).
 It follows the open [Agent Skills](https://agentskills.io/specification) format, so you can use it with any AI agent that supports that format.
 
+### Scan: what could go out of date?
+
 The first command I wanted my AI agent to support is **scan**. It looks for any information in a Git repository that could become obsolete today or tomorrow.
+
 For this, the AI agent reads the files in my Git repository, skipping the ones that can't hold such information, like generated code, lock files and test fixtures. For each value it finds, I want to know how critical and outdated it could be, with a rating from 1 to 5, where 5 means critical.
+
 I also want to know how the information is usually updated, either manually or by a tool such as an Updatecli pipeline, Dependabot, or Renovate. The agent works that out from the repository configuration, and it also tells me when two tools update the same value.
 When the Git history is available, the agent looks at who changed each value over the last year. It asks me once which accounts my update tools commit as, so it can spot the values I keep updating by hand.
 
 Everything is saved in `updatecli/scan.yaml`, and nothing else is modified in my repository. Then I can use the **add** command to work through that list, starting with the most critical information, and the agent writes the Updatecli pipeline for each of them.
 
 I tried it on [k3s](https://github.com/k3s-io/k3s). The scan read about 300 of its 678 files and found 32 values that could go stale, 21 of them not covered by anything.
-The two rated 5 are the containerd fork and runc, both shipped in the k3s binary. It also noticed that kine had been bumped by hand the week before.
+The two rated 5 are the containerd fork and runc, both shipped in the k3s binary. It also noticed that kine had been bumped by hand the week before. A few of the items it found:
+
+| Item | Rating | What | Why it matters |
+| --- | --- | --- | --- |
+| containerd-k3s-fork | 5 | containerd fork v2.3.8-k3s1 in go.mod | Container runtime inside the k3s binary; security fixes land here |
+| runc | 5 | runc v1.6.0 in go.mod | Shipped in the binary; has a history of container-escape CVEs |
+| kine | 4 | kine v0.17.9 in go.mod | Bumped by hand last week |
+| traefik-chart | 4 | traefik and traefik-crd charts | The image gets bumped daily but the chart doesn't |
+| xx-cross-compile | 3 | tonistiigi/xx:1.6.1 in the Dockerfile | It's in an ARG, so Dependabot doesn't see it |
 
 <details><summary>Scan example on github.com/k3s-io/k3s</summary>
 
@@ -161,13 +215,20 @@ I'd start with the two rated 5, containerd-k3s-fork and runc. After those, the q
 
 </details>
 
+### Audit: reviewing my Updatecli manifests
+
 The second task I wanted my AI agent to handle is reviewing my Updatecli manifests. Updatecli gives a lot of freedom to project maintainers, but it can also be used
 in a very complicated way. The skill suggests some conventions to make the best of Updatecli. Obviously those conventions mostly cover the basics. An Updatecli update pipeline can be as complex as your project needs.
 
 This is where the **audit** command comes in. It validates my manifests and runs Updatecli in dry run mode, then reports errors, outdated versions, information that nothing updates, and conventions that aren't followed. It also tells me when Updatecli and Dependabot or Renovate update the same files. It only reports, nothing is changed until I ask for it.
+
 That's exactly what I was looking for, the AI agent checks its own work with a deterministic tool.
 
-I ran the audit on the same k3s repository. The most urgent finding is that the next scheduled run would downgrade Traefik from 3.8.1 to 3.7.19: someone bumped it by hand, but the pipeline's version filter still targets 3.7.
+I ran the audit on the same k3s repository. It found three urgent problems:
+
+- The next scheduled run would downgrade Traefik from 3.8.1 to 3.7.19: someone bumped it by hand, but the pipeline's version filter still targets 3.7.
+- `updatecli manifest validate` fails on 7 unknown keys.
+- Two pipelines write the same Go image pin, and one of them leaves the Dockerfile behind the other two.
 
 <details><summary>Updatecli audit on github.com/k3s-io/k3s</summary>
 
@@ -319,16 +380,20 @@ Want me to fix the two errors (the Traefik pattern and the invalid keys), make g
 
 </details>
 
-The skill offers more commands than scan, add, and audit. **init** sets up Updatecli in a repository, **hold** stops or limits the updates of a dependency, **policy** writes a new Updatecli policy, **upgrade** replaces deprecated configuration, and **why** explains why a dependency isn't updated. I plan to improve it in the future, and so far this skill surprised me in a very positive way.
+The skill offers more commands than scan, add, and audit. **init** sets up Updatecli in a repository, **hold** stops or limits the updates of a dependency, **policy** writes a new Updatecli policy, **upgrade** replaces deprecated configuration, and **why** explains why a dependency isn't updated.
+
+I plan to improve it in the future, and so far this skill surprised me in a very positive way.
+
+## Try it
 
 Disclaimer: to leverage this skill you'll need to install Git, [jq](https://jqlang.org/), and the latest [Updatecli](https://www.updatecli.io/docs/prologue/installation/) release (at least v0.126.0), and you'll need network access for the dry runs. Depending on your project you may also
 need to set some read-only tokens, like `UPDATECLI_GITHUB_TOKEN` for GitHub.
 
-Once they are installed, you can run the following commands:
+To install the skill (this needs Node.js 22.20 or later):
 
-**To install the skill** (this needs Node.js 22.20 or later)
-
-`npx skills add updatecli/skills`
+```sh
+npx skills add updatecli/skills
+```
 
 It asks you which AI agents should get the skill. If you use Claude Code, you can also install it as a plugin, so you also get the updates:
 
@@ -337,25 +402,18 @@ It asks you which AI agents should get the skill. If you use Claude Code, you ca
 /plugin install updatecli@updatecli
 ```
 
-**To set up Updatecli in a repository**
+Then you can run the following commands:
 
-`/updatecli init`
-
-**To look for every potentially outdated piece of information**
-
-`/updatecli scan`
-
-**To cover an item from the scan list**
-
-`/updatecli add <id>`
-
-**To review your Updatecli manifests**
-
-`/updatecli audit`
+| Command | What it does |
+| --- | --- |
+| `/updatecli init` | Sets up Updatecli in a repository |
+| `/updatecli scan` | Looks for every potentially outdated piece of information |
+| `/updatecli add <id>` | Covers an item from the scan list |
+| `/updatecli audit` | Reviews your Updatecli manifests |
 
 If you installed the Claude Code plugin, commands are prefixed with the plugin name, so `/updatecli scan` becomes `/updatecli:updatecli scan`.
 And if your AI agent doesn't support slash commands, just ask in plain words, like "what else in this repository could go stale?" or "audit my Updatecli configuration".
 
 The agent writes Updatecli configuration and the scan list in your repository, and checks them with Updatecli in dry run mode. It never runs `updatecli apply` unless you ask for it, so it doesn't push commits or open pull requests on its own. That's also why a read-only token is enough.
 
-Feel free to try it and share your feedback on [github.com/updatecli](https://github.com/orgs/updatecli/discussions/11556).
+Feel free to try it and share your feedback on [this GitHub discussion](https://github.com/orgs/updatecli/discussions/11556).
