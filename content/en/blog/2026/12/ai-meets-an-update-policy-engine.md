@@ -2,7 +2,7 @@
 title: "AI meets an update policy engine"
 description: "Why I pair AI agents with Updatecli to find and update outdated information in Git repositories, and the AI skill I built for it."
 date: 2026-12-11T00:00:00+00:00
-draft: true
+Draft: false
 weight: 50
 images: []
 contributors: ["olblak"]
@@ -158,8 +158,8 @@ The scan file is a working list. Committing it is up to you; if you do, reviewer
 
 I'd start with the two rated 5, containerd-k3s-fork and runc. After those, the quick wins are pause-image, busybox-image and golang-alpine-main-dockerfile: each is a small change in the style of the existing updatecli.d pipelines. Want me to run add on these five?
 ```
-</details>
 
+</details>
 
 The second task I wanted my AI agent to handle is reviewing my Updatecli manifests. Updatecli gives a lot of freedom to project maintainers, but it can also be used
 in a very complicated way. The skill suggests some conventions to make the best of Updatecli. Obviously those conventions mostly cover the basics. An Updatecli update pipeline can be as complex as your project needs.
@@ -316,6 +316,7 @@ Not checked
 
 Want me to fix the two errors (the Traefik pattern and the invalid keys), make golang-alpine write all three Dockerfiles, and switch the k8s fork tag lookup to lsremote?
 ```
+
 </details>
 
 The skill offers more commands than scan, add, and audit. **init** sets up Updatecli in a repository, **hold** stops or limits the updates of a dependency, **policy** writes a new Updatecli policy, **upgrade** replaces deprecated configuration, and **why** explains why a dependency isn't updated. I plan to improve it in the future, and so far this skill surprised me in a very positive way.
