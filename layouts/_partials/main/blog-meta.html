@@ -1,6 +1,13 @@
 {{- /* Local override: guard len against a missing contributors param
        (e.g. on the plugins taxonomy term pages). */ -}}
 {{ $last := 0 }}{{ with .Params.contributors }}{{ $last = sub (len .) 1 }}{{ end -}}
+{{- /* Local override: leave collapsed <details> blocks, such as long command
+       output, out of the reading time. Hugo's default counts 213 words per minute. */ -}}
+{{ $readingTime := .ReadingTime -}}
+{{ if strings.Contains .Content "<details" -}}
+  {{ $words := .Content | replaceRE `(?s)<details.*?</details>` "" | plainify | countwords -}}
+  {{ $readingTime = math.Max 1 (math.Ceil (div (float $words) 213)) | int -}}
+{{ end -}}
 <p>
   <small>
     {{- time.Format (default ":date_long" .Site.Params.dateFormat) .PublishDate -}}
@@ -32,7 +39,7 @@
         <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path>
         <path d="M12 7v5l3 3"></path>
       </svg>
-      {{- .ReadingTime }}&nbsp;{{ i18n "minute" .ReadingTime -}}
+      {{- $readingTime }}&nbsp;{{ i18n "minute" $readingTime -}}
     </span>{{/* trim subsequent whitespace */ -}}
   </small>
 </p>
