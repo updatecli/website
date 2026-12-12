@@ -1,0 +1,26 @@
+When both `accesskey` and `secretkey` are set, Updatecli uses them as static credentials. Otherwise it uses the link:https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html[default AWS credential chain], the same one the AWS CLI uses. It includes:
+
+* the environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`
+* the shared credentials and config files (`~/.aws/credentials`, `~/.aws/config`), with the profile set by `AWS_PROFILE`
+* web identity tokens, such as GitHub Actions OIDC or EKS IRSA
+* the ECS container and EC2 instance metadata credentials
+
+Prefer the credential chain to static credentials in a manifest. If you do set them, read them from the environment rather than hardcoding them:
+
+[source,yaml]
+----
+spec:
+  region: us-east-2
+  accesskey: '{{ requiredEnv "AWS_ACCESS_KEY_ID" }}'
+  secretkey: '{{ requiredEnv "AWS_SECRET_ACCESS_KEY" }}'
+----
+
+[WARNING]
+====
+Unknown keys in a `spec` are silently ignored, so a misspelled credential field (for example `access_key`) raises no error. Updatecli falls back to the credential chain, and AWS answers with an error that looks like a permissions problem. For example, from EC2:
+
+[source,text]
+----
+AWS API Error - Code: AuthFailure, Message: AWS was not able to validate the provided access credentials
+----
+====

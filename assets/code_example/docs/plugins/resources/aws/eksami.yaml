@@ -1,0 +1,34 @@
+sources:
+  k8s:
+    kind: aws/eksversion
+    spec:
+      region: us-east-2
+      status: standard
+
+  # Recommended node group release version for arm64
+  nodeRelease:
+    kind: aws/eksami
+    spec:
+      region: us-east-2
+      kubernetesversion: '{{ source "k8s" }}'
+      architecture: arm64
+      output: releaseversion
+
+conditions:
+  # Fails once the pinned AMI is no longer published
+  pinnedAmiPublished:
+    kind: aws/eksami
+    disablesourceinput: true
+    spec:
+      region: us-east-2
+      kubernetesversion: "1.35"
+      version: ami-0123456789abcdef0
+
+targets:
+  nodeRelease:
+    name: Bump EKS node group release version
+    kind: hcl
+    sourceid: nodeRelease
+    spec:
+      file: eks.tf
+      path: resource.aws_eks_node_group.main.release_version

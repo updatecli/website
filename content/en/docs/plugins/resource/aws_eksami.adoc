@@ -1,0 +1,97 @@
+---
+title: "Amazon EKS optimized AMI"
+description: "Find the recommended Amazon EKS optimized node AMI for a Kubernetes version, or check that one is published"
+lead: "kind: aws/eksami"
+date: 2026-12-11T10:00:00+01:00
+lastmod: 2026-12-11T10:00:00+01:00
+draft: false
+images: []
+menu:
+  docs:
+    parent: "plugin-resource"
+weight: 14
+toc: true
+plugins:
+  - source
+  - condition
+---
+// <!-- Required for asciidoctor -->
+:toc:
+// Set toclevels to be at least your hugo [markup.tableOfContents.endLevel] config key
+:toclevels: 4
+
+[cols="1^,1^,1^",options=header]
+|===
+| source | condition | target
+| &#10004; | &#10004; | &#10007;
+|===
+
+== Description
+
+The `aws/eksami` resource reads the link:https://docs.aws.amazon.com/eks/latest/userguide/retrieve-ami-id.html[public SSM parameters] AWS publishes under `/aws/service/eks/optimized-ami` for the Amazon EKS optimized Amazon Linux 2023 node AMIs.
+
+**source**::
+Returns the AMI release AWS marks as recommended for the Kubernetes version, architecture and variant.
+
+**condition**::
+Tests that an AMI release is still published for the Kubernetes version, architecture and variant. Any published release passes, not only the recommended one. It checks `version` if set, otherwise the source output, and fails with `no version to check: set "version" or use a source` when both are empty. An `scm` on the condition is ignored.
+
+**target**::
+Not supported. A target fails with `target not supported for the plugin aws/eksami`.
+
+== Parameters
+
+{{< resourceparameters "sources" "aws/eksami" >}}
+
+[cols="1,1,4",options=header]
+|===
+| Name | Stage | Description
+| `region` | all | AWS region to query. Default `us-east-1`. AMI IDs differ per region.
+| `endpoint` | all | Overrides the SSM endpoint.
+| `accesskey`, `secretkey` | all | Static credentials, used only when both are set. See <<Authentication>>.
+| `kubernetesversion` | all | Required. The Kubernetes version the AMI is built for, such as `1.35`.
+| `architecture` | all | `x86_64` (default) or `arm64`.
+| `variant` | all | `standard` (default), `nvidia` or `neuron`. Not every variant is published for every architecture.
+| `output` | all | The value returned and checked, see <<_output,output>>. Default `imageid`.
+| `version` | condition | The value to check, matching `output`. Default: the source output.
+|===
+
+A missing `kubernetesversion` fails with `"kubernetesversion" is required`. An unknown `architecture`, `variant` or `output` fails with `invalid <field> "<value>", accepted values are [...]`.
+
+=== output
+
+[cols="1,2,3",options=header]
+|===
+| Value | Example | Use
+| `imageid` (default) | `ami-0123456789abcdef0` | Launch templates, `ami_id`
+| `imagename` | `amazon-eks-node-al2023-x86_64-standard-1.35-v20261204` | AMI name filters
+| `releaseversion` | `1.35.11-20261204` | Terraform's `aws_eks_node_group.release_version`
+|===
+
+== Authentication
+
+include::content/en/docs/plugins/_awsAuth.adoc[]
+
+The SSM parameters are public, but reading them still needs signed credentials with the IAM permissions `ssm:GetParameter` (source) and `ssm:GetParametersByPath` (condition).
+
+== Limitations
+
+* Only Amazon Linux 2023 is supported. AWS stopped publishing Amazon Linux 2 EKS AMIs with Kubernetes 1.33, and Bottlerocket uses a different SSM tree. For another AMI family, use link:/docs/plugins/resource/aws_ami/[`aws/ami`] with filters.
+* The source always returns the recommended release. There is no filter to pick an older one.
+
+== Example
+
+Chain an link:/docs/plugins/resource/aws_eksversion/[`aws/eksversion`] source into `kubernetesversion` to follow the cluster version.
+
+[source,yaml]
+----
+# updatecli.yaml
+{{<include "assets/code_example/docs/plugins/resources/aws/eksami.yaml">}}
+----
+
+== Links
+
+* link:/docs/plugins/resource/aws_eksversion/[The `aws/eksversion` resource]
+* link:/docs/plugins/resource/aws_eksaddon/[The `aws/eksaddon` resource]
+* link:/docs/plugins/resource/aws_ami/[The `aws/ami` resource]
+* link:https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-amis.html[Amazon EKS optimized AMIs]

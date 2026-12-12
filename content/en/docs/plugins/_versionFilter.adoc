@@ -148,6 +148,8 @@ semantic, such as `1.2` or `v1`, instead of completing them with zeros.
 
 In the process we drop any characters not respecting semantic version like in this version "v1.0.0", we drop the "v" but we can add it back using `transformers`.
 
+A pattern only matches prerelease versions, such as `1.2.0-rc.1`, when the pattern itself contains a prerelease. Add a `-0` suffix to include them: `~1.2.0-0` matches `1.2.0-rc.1`, `~1.2` doesn't.
+
 ===== Autodiscovery patterns
 
 On top of the standard constraints, `semver` accepts the following keywords, which are resolved

@@ -1,0 +1,88 @@
+---
+title: "Amazon EKS add-on"
+description: "Find the latest or default Amazon EKS add-on version for a Kubernetes version, or check one"
+lead: "kind: aws/eksaddon"
+date: 2026-12-11T10:00:00+01:00
+lastmod: 2026-12-11T10:00:00+01:00
+draft: false
+images: []
+menu:
+  docs:
+    parent: "plugin-resource"
+weight: 12
+toc: true
+plugins:
+  - source
+  - condition
+---
+// <!-- Required for asciidoctor -->
+:toc:
+// Set toclevels to be at least your hugo [markup.tableOfContents.endLevel] config key
+:toclevels: 4
+
+[cols="1^,1^,1^",options=header]
+|===
+| source | condition | target
+| &#10004; | &#10004; | &#10007;
+|===
+
+== Description
+
+The `aws/eksaddon` resource queries the Amazon EKS link:https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html[DescribeAddonVersions] API for the versions of an add-on, such as `v1.23.3-eksbuild.3`.
+
+**source**::
+Returns the add-on version matching `versionfilter`, by default the latest one.
+
+**condition**::
+Tests that an add-on version is offered, compatible with `kubernetesversion` when set, and the default one when `defaultonly` is set. It checks `version` if set, otherwise the source output, and fails with `no version to check: set "version" or use a source` when both are empty. An `scm` on the condition is ignored.
+
+**target**::
+Not supported. A target fails with `target not supported for the plugin aws/eksaddon`.
+
+== Parameters
+
+{{< resourceparameters "sources" "aws/eksaddon" >}}
+
+[cols="1,1,4",options=header]
+|===
+| Name | Stage | Description
+| `region` | all | AWS region to query. Default `us-east-1`.
+| `endpoint` | all | Overrides the EKS endpoint.
+| `accesskey`, `secretkey` | all | Static credentials, used only when both are set. See <<Authentication>>.
+| `addon` | all | Required. The add-on name, such as `vpc-cni`, `coredns` or `kube-proxy`.
+| `kubernetesversion` | all | Restricts versions to the ones compatible with this Kubernetes version. When unset, any Kubernetes version is considered.
+| `defaultonly` | all | Restricts the result to the version EKS installs by default for `kubernetesversion`.
+| `version` | condition | The version to check. Default: the source output.
+| `versionfilter` | source | Selects the version. Default `semver` with pattern `>=0.0.0-0`.
+|===
+
+A missing `addon` fails with `"addon" is required`. `defaultonly` needs `kubernetesversion`, because EKS sets the default per Kubernetes version, and fails with `"defaultonly" requires "kubernetesversion"` without it.
+
+=== Version Filter
+
+Add-on versions end in `-eksbuild.N`, which semver reads as a prerelease. A semver pattern only matches them when it contains a prerelease itself, so a custom range needs a `-0` suffix: `~1.22.0-0` stays on the `1.22` line, while `~1.22` matches nothing. That is why the default pattern is `>=0.0.0-0` and not `*`.
+
+include::content/en/docs/plugins/_versionFilter.adoc[]
+
+== Authentication
+
+include::content/en/docs/plugins/_awsAuth.adoc[]
+
+The resource needs the IAM permission `eks:DescribeAddonVersions`.
+
+== Example
+
+Chain an link:/docs/plugins/resource/aws_eksversion/[`aws/eksversion`] source into `kubernetesversion` to follow the cluster version.
+
+[source,yaml]
+----
+# updatecli.yaml
+{{<include "assets/code_example/docs/plugins/resources/aws/eksaddon.yaml">}}
+----
+
+== Links
+
+* link:/docs/plugins/resource/aws_eksversion/[The `aws/eksversion` resource]
+* link:/docs/plugins/resource/aws_eksami/[The `aws/eksami` resource]
+* link:/docs/core/versionfilter/["Version Filtering" page]
+* link:https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html[Amazon EKS add-ons]
