@@ -22,18 +22,18 @@ updatecli jsonschema [flags]
 ### Options
 
 ```
-  -b, --baseid string      Define schema baseid (default "https://www.updatecli.io/schema/latest")
-  -d, --directory string   Export schema to directory (default "./")
-  -h, --help               help for jsonschema
+  -b, --baseid string       Define schema baseid (default "https://www.updatecli.io/schema/latest")
+  -d, --directory string    Export schema to directory (default "./")
+  -h, --help[=true|false]   help for jsonschema
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --debug                   Debug Output
-      --disable-version-check   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
-      --experimental            Enable Experimental mode
-      --unique-tmp-dir          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
+      --debug[=true|false]                   Debug Output
+      --disable-version-check[=true|false]   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
+      --experimental[=true|false]            Enable Experimental mode
+      --unique-tmp-dir[=true|false]          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
 ```
 
 ### SEE ALSO

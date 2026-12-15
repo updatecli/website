@@ -1,0 +1,130 @@
+---
+title: "v0.127.0"
+date: 2026-12-15 11:34:23 +0000 UTC
+---
+
+// Disclaimer: this file is generated, do not edit it manually.
+
+
+__ (github-actions[bot]) released this 2026-12-15 11:34:23 +0000 UTC - v0.127.0__
+
+
+=== Description
+
+---
+
+++++
+
+<h2>Changes</h2>
+<h2>🚀 Features</h2>
+<ul>
+<li>feat(autodiscovery): support dependency cooldown for Docker images <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/loispostula/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/loispostula">@loispostula</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6714186663" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11555" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11555/hovercard" href="https://github.com/updatecli/updatecli/pull/11555">#11555</a>)</li>
+<li>feat(aws): add aws/eksaddon resource <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6941579279" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11673" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11673/hovercard" href="https://github.com/updatecli/updatecli/pull/11673">#11673</a>)</li>
+<li>feat(aws): add aws/eksami resource <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6941909302" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11675" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11675/hovercard" href="https://github.com/updatecli/updatecli/pull/11675">#11675</a>)</li>
+<li>feat(gitea/pullrequest): request branch deletion on automerge <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/alecharp/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/alecharp">@alecharp</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6956643252" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11676" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11676/hovercard" href="https://github.com/updatecli/updatecli/pull/11676">#11676</a>)</li>
+<li>fix(aws): default eksversion versionfilter kind to semver and isolate client test <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6963128537" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11680" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11680/hovercard" href="https://github.com/updatecli/updatecli/pull/11680">#11680</a>)</li>
+<li>feat(aws): add aws/eksversion resource <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6901406130" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11663" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11663/hovercard" href="https://github.com/updatecli/updatecli/pull/11663">#11663</a>)</li>
+<li>feat(helmchart): support dependency cooldown <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/cvas22/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/cvas22">@cvas22</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6804375992" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11643" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11643/hovercard" href="https://github.com/updatecli/updatecli/pull/11643">#11643</a>)</li>
+<li>feat(cargo): support dependency cooldown <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/cvas22/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/cvas22">@cvas22</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6779776307" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11634" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11634/hovercard" href="https://github.com/updatecli/updatecli/pull/11634">#11634</a>)</li>
+</ul>
+<h2>🐛 Bug Fixes</h2>
+<ul>
+<li>fix(changelog): list every release after the current version in pull request changelogs <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="7008965979" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11682" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11682/hovercard" href="https://github.com/updatecli/updatecli/pull/11682">#11682</a>)</li>
+<li>fix(helm): select OCI chart versions from chart manifests <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mvanhorn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mvanhorn">@mvanhorn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6939266576" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11670" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11670/hovercard" href="https://github.com/updatecli/updatecli/pull/11670">#11670</a>)</li>
+<li>fix(npm): skip source when every matching version is deprecated <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/loispostula/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/loispostula">@loispostula</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6929501451" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11669" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11669/hovercard" href="https://github.com/updatecli/updatecli/pull/11669">#11669</a>)</li>
+<li>fix(autodiscovery/precommit): fix stale frozen comments after digest bumps <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6962218525" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11678" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11678/hovercard" href="https://github.com/updatecli/updatecli/pull/11678">#11678</a>)</li>
+<li>fix(pep440): bound a pre-release in use at itself <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/loispostula/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/loispostula">@loispostula</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6929486343" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11667" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11667/hovercard" href="https://github.com/updatecli/updatecli/pull/11667">#11667</a>)</li>
+<li>fix(autodiscovery/npm): keep pnpm version ranges on update <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/loispostula/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/loispostula">@loispostula</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6929007954" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11665" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11665/hovercard" href="https://github.com/updatecli/updatecli/pull/11665">#11665</a>)</li>
+</ul>
+<h2>🧰 Maintenance</h2>
+<ul>
+<li>ci: speed up Go CI by running lint in parallel <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6962394821" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11679" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11679/hovercard" href="https://github.com/updatecli/updatecli/pull/11679">#11679</a>)</li>
+<li>deps(go): bump module golang.org/x/net to v0.64.0 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6940449046" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11672" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11672/hovercard" href="https://github.com/updatecli/updatecli/pull/11672">#11672</a>)</li>
+<li>deps(golang): update Go to 1.27.5 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6878372631" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11661" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11661/hovercard" href="https://github.com/updatecli/updatecli/pull/11661">#11661</a>)</li>
+<li>ci(updatecli): install Updatecli workflows with Updatecli v0.126.0 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6853981566" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11660" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11660/hovercard" href="https://github.com/updatecli/updatecli/pull/11660">#11660</a>)</li>
+<li>deps(updatecli/policies): bump all policies @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6812160724" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11658" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11658/hovercard" href="https://github.com/updatecli/updatecli/pull/11658">#11658</a>)</li>
+<li>deps(github/action): bump all dependencies @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6811073084" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11656" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11656/hovercard" href="https://github.com/updatecli/updatecli/pull/11656">#11656</a>)</li>
+<li>install Updatecli gha workflows v0.126.0 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6809284597" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11654" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11654/hovercard" href="https://github.com/updatecli/updatecli/pull/11654">#11654</a>)</li>
+<li>deps(go): bump module gitea.dev/sdk to v1.5.2 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6808831633" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11651" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11651/hovercard" href="https://github.com/updatecli/updatecli/pull/11651">#11651</a>)</li>
+<li>deps(go): bump module github.com/fluxcd/source-controller/api to v1.10.2 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6807983371" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11647" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11647/hovercard" href="https://github.com/updatecli/updatecli/pull/11647">#11647</a>)</li>
+<li>deps(go): bump module github.com/spf13/afero to v1.16.0 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6802473833" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11640" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11640/hovercard" href="https://github.com/updatecli/updatecli/pull/11640">#11640</a>)</li>
+<li>deps(go): bump module github.com/fluxcd/helm-controller/api to v1.7.2 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6779108055" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11632" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11632/hovercard" href="https://github.com/updatecli/updatecli/pull/11632">#11632</a>)</li>
+<li>chore(ci): upgrade uv version @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6778381312" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11619" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11619/hovercard" href="https://github.com/updatecli/updatecli/pull/11619">#11619</a>)</li>
+<li>deps(go): bump module cuelang.org/go to v0.18.0 @<a href="https://github.com/apps/updateclibot">updateclibot[bot]</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6770197175" data-permission-text="Title is private" data-url="https://github.com/updatecli/updatecli/issues/11607" data-hovercard-type="pull_request" data-hovercard-url="/updatecli/updatecli/pull/11607/hovercard" href="https://github.com/updatecli/updatecli/pull/11607">#11607</a>)</li>
+</ul>
+<h2>Contributors</h2>
+<p><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/alecharp/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/alecharp">@alecharp</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/cvas22/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/cvas22">@cvas22</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/gionn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/gionn">@gionn</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/loispostula/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/loispostula">@loispostula</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mvanhorn/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mvanhorn">@mvanhorn</a>, <a href="https://github.com/apps/updateclibot">@updateclibot[bot]</a> and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/olblak/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/olblak">@olblak</a></p>
+<h2>Sponsors</h2>
+<p>If Updatecli is useful to you, please consider sponsoring it.<br>
+Your support helps maintain and improve this project.</p>
+<p><a href="https://github.com/updatecli/updatecli"><img src="https://camo.githubusercontent.com/3b29b52ae5a4596ed457cbd5080b645e2d8bca49cfa9956aca9c620eee7a0efb/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f73746172732f757064617465636c692f757064617465636c693f7374796c653d666f722d7468652d6261646765" alt="GitHub stars" data-canonical-src="https://img.shields.io/github/stars/updatecli/updatecli?style=for-the-badge" style="max-width: 100%;"></a> <a href="https://www.updatecli.io/support/#sponsor-or-donate" rel="nofollow"><img src="https://camo.githubusercontent.com/0ba015e6eca20694ac19896009ddef5fe68144417e8265c77b9b5ea07f9f28b7/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f53706f6e736f722d2545322539442541342d70696e6b3f7374796c653d666f722d7468652d6261646765" alt="Sponsor" data-canonical-src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?style=for-the-badge" style="max-width: 100%;"></a></p>
+
+++++
+
+---
+
+
+
+=== Download
+
+[cols="3,1,1" options="header" frame="all" grid="rows"]
+|===
+| Name | Created At | Updated At
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/checksums.txt.sig[checksums.txt.sig] | 2026-12-15 11:34:22 +0000 UTC | 2026-12-15T11:34:23Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/checksums.txt[checksums.txt] | 2026-12-15 11:34:21 +0000 UTC | 2026-12-15T11:34:22Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_x86_64.zip.sbom.json[updatecli_Windows_x86_64.zip.sbom.json] | 2026-12-15 11:34:21 +0000 UTC | 2026-12-15T11:34:22Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_arm64.zip.sbom.json[updatecli_Windows_arm64.zip.sbom.json] | 2026-12-15 11:34:21 +0000 UTC | 2026-12-15T11:34:22Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_arm64.tar.gz.sbom.json[updatecli_Darwin_arm64.tar.gz.sbom.json] | 2026-12-15 11:34:21 +0000 UTC | 2026-12-15T11:34:21Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_x86_64.tar.gz.sbom.json[updatecli_Darwin_x86_64.tar.gz.sbom.json] | 2026-12-15 11:34:20 +0000 UTC | 2026-12-15T11:34:21Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_x86_64.tar.gz.sbom.json[updatecli_Linux_x86_64.tar.gz.sbom.json] | 2026-12-15 11:34:20 +0000 UTC | 2026-12-15T11:34:21Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm64.tar.gz.sbom.json[updatecli_Linux_arm64.tar.gz.sbom.json] | 2026-12-15 11:34:20 +0000 UTC | 2026-12-15T11:34:20Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm.tar.gz.sbom.json[updatecli_Linux_arm.tar.gz.sbom.json] | 2026-12-15 11:34:19 +0000 UTC | 2026-12-15T11:34:19Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_amd64.deb[updatecli_amd64.deb] | 2026-12-15 11:34:19 +0000 UTC | 2026-12-15T11:34:21Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_arm64.deb[updatecli_arm64.deb] | 2026-12-15 11:34:18 +0000 UTC | 2026-12-15T11:34:20Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_armv6.deb[updatecli_armv6.deb] | 2026-12-15 11:34:17 +0000 UTC | 2026-12-15T11:34:19Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_arm64.rpm[updatecli_arm64.rpm] | 2026-12-15 11:34:17 +0000 UTC | 2026-12-15T11:34:18Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_armv6.rpm[updatecli_armv6.rpm] | 2026-12-15 11:34:16 +0000 UTC | 2026-12-15T11:34:18Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_amd64.rpm[updatecli_amd64.rpm] | 2026-12-15 11:34:15 +0000 UTC | 2026-12-15T11:34:17Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_amd64.apk[updatecli_amd64.apk] | 2026-12-15 11:34:14 +0000 UTC | 2026-12-15T11:34:16Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_armv6.apk[updatecli_armv6.apk] | 2026-12-15 11:34:14 +0000 UTC | 2026-12-15T11:34:16Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_arm64.apk[updatecli_arm64.apk] | 2026-12-15 11:34:13 +0000 UTC | 2026-12-15T11:34:15Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_x86_64.zip[updatecli_Windows_x86_64.zip] | 2026-12-15 11:34:12 +0000 UTC | 2026-12-15T11:34:14Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_arm64.zip[updatecli_Windows_arm64.zip] | 2026-12-15 11:34:11 +0000 UTC | 2026-12-15T11:34:13Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_arm64.tar.gz[updatecli_Darwin_arm64.tar.gz] | 2026-12-15 11:34:11 +0000 UTC | 2026-12-15T11:34:13Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm64.tar.gz[updatecli_Linux_arm64.tar.gz] | 2026-12-15 11:34:09 +0000 UTC | 2026-12-15T11:34:11Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_x86_64.tar.gz[updatecli_Linux_x86_64.tar.gz] | 2026-12-15 11:34:09 +0000 UTC | 2026-12-15T11:34:11Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_x86_64.tar.gz[updatecli_Darwin_x86_64.tar.gz] | 2026-12-15 11:34:09 +0000 UTC | 2026-12-15T11:34:12Z
+
+| link:https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm.tar.gz[updatecli_Linux_arm.tar.gz] | 2026-12-15 11:34:09 +0000 UTC | 2026-12-15T11:34:11Z
+
+|===
+
+
+---
+
+__Information retrieved from link:https://github.com/updatecli/updatecli/releases/tag/v0.127.0[here]__
+
