@@ -4,7 +4,7 @@ disableAliases = true
 
 # AsciiDoc fragments pulled into other pages with `include::`. asciidoctor reads
 # them from disk, so ignoring them only stops Hugo publishing them as pages.
-ignoreFiles = ['content/en/docs/plugins/_(githubAuth|azuredevopsAuth|actionScm|versionFilter)\.adoc$']
+ignoreFiles = ['content/en/docs/plugins/_(githubAuth|azuredevopsAuth|actionScm|versionFilter|awsAuth)\.adoc$']
 
 disableHugoGeneratorInject = true
 enableEmoji = true

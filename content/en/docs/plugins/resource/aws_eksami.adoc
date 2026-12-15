@@ -34,7 +34,7 @@ The `aws/eksami` resource reads the link:https://docs.aws.amazon.com/eks/latest/
 Returns the AMI release AWS marks as recommended for the Kubernetes version, architecture and variant.
 
 **condition**::
-Tests that an AMI release is still published for the Kubernetes version, architecture and variant. Any published release passes, not only the recommended one. It checks `version` if set, otherwise the source output, and fails with `no version to check: set "version" or use a source` when both are empty. An `scm` on the condition is ignored.
+Tests that an AMI release is still published for the Kubernetes version, architecture and variant. Any published release passes, not only the recommended one. It checks `version` if set, otherwise the source output, and fails with `no version to check: set "version" or use a source` when both are empty. The resource doesn't read files from an `scm`, but if the condition sets one, Updatecli still checks it out first and stops on a checkout error.
 
 **target**::
 Not supported. A target fails with `target not supported for the plugin aws/eksami`.
@@ -42,19 +42,6 @@ Not supported. A target fails with `target not supported for the plugin aws/eksa
 == Parameters
 
 {{< resourceparameters "sources" "aws/eksami" >}}
-
-[cols="1,1,4",options=header]
-|===
-| Name | Stage | Description
-| `region` | all | AWS region to query. Default `us-east-1`. AMI IDs differ per region.
-| `endpoint` | all | Overrides the SSM endpoint.
-| `accesskey`, `secretkey` | all | Static credentials, used only when both are set. See <<Authentication>>.
-| `kubernetesversion` | all | Required. The Kubernetes version the AMI is built for, such as `1.35`.
-| `architecture` | all | `x86_64` (default) or `arm64`.
-| `variant` | all | `standard` (default), `nvidia` or `neuron`. Not every variant is published for every architecture.
-| `output` | all | The value returned and checked, see <<_output,output>>. Default `imageid`.
-| `version` | condition | The value to check, matching `output`. Default: the source output.
-|===
 
 A missing `kubernetesversion` fails with `"kubernetesversion" is required`. An unknown `architecture`, `variant` or `output` fails with `invalid <field> "<value>", accepted values are [...]`.
 
@@ -81,7 +68,7 @@ The SSM parameters are public, but reading them still needs signed credentials w
 
 == Example
 
-Chain an link:/docs/plugins/resource/aws_eksversion/[`aws/eksversion`] source into `kubernetesversion` to follow the cluster version.
+Chain an link:/docs/plugins/resource/aws_eksversion/[`aws/eksversion`] source into `kubernetesversion` to follow the latest Kubernetes version in standard support. To follow the version your cluster runs, set `kubernetesversion` to that version instead.
 
 [source,yaml]
 ----

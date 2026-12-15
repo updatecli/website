@@ -5,7 +5,7 @@ When both `accesskey` and `secretkey` are set, Updatecli uses them as static cre
 * web identity tokens, such as GitHub Actions OIDC or EKS IRSA
 * the ECS container and EC2 instance metadata credentials
 
-Prefer the credential chain to static credentials in a manifest. If you do set them, read them from the environment rather than hardcoding them:
+Prefer the credential chain to static credentials in a manifest. If you do set them, read them from the environment rather than hardcoding them. They carry no session token, so they don't work with temporary credentials: in that case leave both fields unset and let the credential chain pick up `AWS_SESSION_TOKEN`.
 
 [source,yaml]
 ----
@@ -17,7 +17,7 @@ spec:
 
 [WARNING]
 ====
-Unknown keys in a `spec` are silently ignored, so a misspelled credential field (for example `access_key`) raises no error. Updatecli falls back to the credential chain, and AWS answers with an error that looks like a permissions problem. For example, from EC2:
+Unknown keys in a `spec` are silently ignored, so a misspelled credential field (for example `access_key`) raises no error. Updatecli falls back to the credential chain. If the chain finds other valid credentials, the request succeeds under that identity, with no error. Otherwise AWS answers with an error that looks like a permissions problem. For example, from EC2:
 
 [source,text]
 ----

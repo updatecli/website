@@ -34,7 +34,7 @@ The `aws/eksaddon` resource queries the Amazon EKS link:https://docs.aws.amazon.
 Returns the add-on version matching `versionfilter`, by default the latest one.
 
 **condition**::
-Tests that an add-on version is offered, compatible with `kubernetesversion` when set, and the default one when `defaultonly` is set. It checks `version` if set, otherwise the source output, and fails with `no version to check: set "version" or use a source` when both are empty. An `scm` on the condition is ignored.
+Tests that an add-on version is offered, compatible with `kubernetesversion` when set, and the default one when `defaultonly` is set. It checks `version` if set, otherwise the source output, and fails with `no version to check: set "version" or use a source` when both are empty. The resource doesn't read files from an `scm`, but if the condition sets one, Updatecli still checks it out first and stops on a checkout error.
 
 **target**::
 Not supported. A target fails with `target not supported for the plugin aws/eksaddon`.
@@ -42,19 +42,6 @@ Not supported. A target fails with `target not supported for the plugin aws/eksa
 == Parameters
 
 {{< resourceparameters "sources" "aws/eksaddon" >}}
-
-[cols="1,1,4",options=header]
-|===
-| Name | Stage | Description
-| `region` | all | AWS region to query. Default `us-east-1`.
-| `endpoint` | all | Overrides the EKS endpoint.
-| `accesskey`, `secretkey` | all | Static credentials, used only when both are set. See <<Authentication>>.
-| `addon` | all | Required. The add-on name, such as `vpc-cni`, `coredns` or `kube-proxy`.
-| `kubernetesversion` | all | Restricts versions to the ones compatible with this Kubernetes version. When unset, any Kubernetes version is considered.
-| `defaultonly` | all | Restricts the result to the version EKS installs by default for `kubernetesversion`.
-| `version` | condition | The version to check. Default: the source output.
-| `versionfilter` | source | Selects the version. Default `semver` with pattern `>=0.0.0-0`.
-|===
 
 A missing `addon` fails with `"addon" is required`. `defaultonly` needs `kubernetesversion`, because EKS sets the default per Kubernetes version, and fails with `"defaultonly" requires "kubernetesversion"` without it.
 
@@ -64,6 +51,8 @@ Add-on versions end in `-eksbuild.N`, which semver reads as a prerelease. A semv
 
 include::content/en/docs/plugins/_versionFilter.adoc[]
 
+This resource returns the version exactly as EKS lists it, `v` prefix included, such as `v1.23.3-eksbuild.3`. Don't add the `v` back with a transformer.
+
 == Authentication
 
 include::content/en/docs/plugins/_awsAuth.adoc[]
@@ -72,7 +61,7 @@ The resource needs the IAM permission `eks:DescribeAddonVersions`.
 
 == Example
 
-Chain an link:/docs/plugins/resource/aws_eksversion/[`aws/eksversion`] source into `kubernetesversion` to follow the cluster version.
+Chain an link:/docs/plugins/resource/aws_eksversion/[`aws/eksversion`] source into `kubernetesversion` to follow the latest Kubernetes version in standard support. To follow the version your cluster runs, set `kubernetesversion` to that version instead.
 
 [source,yaml]
 ----
