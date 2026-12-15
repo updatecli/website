@@ -156,3 +156,16 @@ Other conventions:
 - Validate at the narrowest useful level first: `typos` and `asciidoctor` on the
   changed pages for docs-only edits, then `npm run build` for anything that affects
   rendering.
+
+## Pull requests
+
+Write the description from `.github/pull_request_template.md`, keeping its sections:
+
+- First line: the linked issue in place of `Fix #XXX`. Use `Fix #N` only for an issue
+  in this repository that the PR closes. For an issue in `updatecli/updatecli`, write
+  `Part of updatecli/updatecli#N`, since a closing keyword would close the upstream
+  issue. When no issue applies, say so.
+- `## Test`: link the Netlify deploy preview pages that show the change
+  (`https://deploy-preview-<PR>--amazing-golick-2d0138.netlify.app/<path>/`), then list
+  the local checks you ran.
+- `### Tradeoff` and `### Potential improvement`: fill both in, or write `None.`
