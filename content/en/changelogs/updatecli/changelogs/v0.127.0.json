@@ -1,0 +1,214 @@
+{
+  "Changelog": {
+    "Assets": [
+      {
+        "CreatedAt": "2026-12-15T11:34:22Z",
+        "ContentType": "application/pgp-signature",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/checksums.txt.sig",
+        "Name": "checksums.txt.sig",
+        "UpdatedAt": "2026-12-15T11:34:23Z",
+        "Size": 9897
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:21Z",
+        "ContentType": "text/plain; charset=utf-8",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/checksums.txt",
+        "Name": "checksums.txt",
+        "UpdatedAt": "2026-12-15T11:34:22Z",
+        "Size": 2176
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:21Z",
+        "ContentType": "application/json",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_x86_64.zip.sbom.json",
+        "Name": "updatecli_Windows_x86_64.zip.sbom.json",
+        "UpdatedAt": "2026-12-15T11:34:22Z",
+        "Size": 540948
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:21Z",
+        "ContentType": "application/json",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_arm64.zip.sbom.json",
+        "Name": "updatecli_Windows_arm64.zip.sbom.json",
+        "UpdatedAt": "2026-12-15T11:34:22Z",
+        "Size": 540613
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:21Z",
+        "ContentType": "application/json",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_arm64.tar.gz.sbom.json",
+        "Name": "updatecli_Darwin_arm64.tar.gz.sbom.json",
+        "UpdatedAt": "2026-12-15T11:34:21Z",
+        "Size": 531202
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:20Z",
+        "ContentType": "application/json",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_x86_64.tar.gz.sbom.json",
+        "Name": "updatecli_Darwin_x86_64.tar.gz.sbom.json",
+        "UpdatedAt": "2026-12-15T11:34:21Z",
+        "Size": 531532
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:20Z",
+        "ContentType": "application/json",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_x86_64.tar.gz.sbom.json",
+        "Name": "updatecli_Linux_x86_64.tar.gz.sbom.json",
+        "UpdatedAt": "2026-12-15T11:34:21Z",
+        "Size": 531202
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:20Z",
+        "ContentType": "application/json",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm64.tar.gz.sbom.json",
+        "Name": "updatecli_Linux_arm64.tar.gz.sbom.json",
+        "UpdatedAt": "2026-12-15T11:34:20Z",
+        "Size": 530872
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:19Z",
+        "ContentType": "application/json",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm.tar.gz.sbom.json",
+        "Name": "updatecli_Linux_arm.tar.gz.sbom.json",
+        "UpdatedAt": "2026-12-15T11:34:19Z",
+        "Size": 530212
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:19Z",
+        "ContentType": "application/vnd.debian.binary-package",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_amd64.deb",
+        "Name": "updatecli_amd64.deb",
+        "UpdatedAt": "2026-12-15T11:34:21Z",
+        "Size": 45116908
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:18Z",
+        "ContentType": "application/vnd.debian.binary-package",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_arm64.deb",
+        "Name": "updatecli_arm64.deb",
+        "UpdatedAt": "2026-12-15T11:34:20Z",
+        "Size": 40090878
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:17Z",
+        "ContentType": "application/vnd.debian.binary-package",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_armv6.deb",
+        "Name": "updatecli_armv6.deb",
+        "UpdatedAt": "2026-12-15T11:34:19Z",
+        "Size": 41601580
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:17Z",
+        "ContentType": "application/x-rpm",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_arm64.rpm",
+        "Name": "updatecli_arm64.rpm",
+        "UpdatedAt": "2026-12-15T11:34:18Z",
+        "Size": 41336122
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:16Z",
+        "ContentType": "application/x-rpm",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_armv6.rpm",
+        "Name": "updatecli_armv6.rpm",
+        "UpdatedAt": "2026-12-15T11:34:18Z",
+        "Size": 42760713
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:15Z",
+        "ContentType": "application/x-rpm",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_amd64.rpm",
+        "Name": "updatecli_amd64.rpm",
+        "UpdatedAt": "2026-12-15T11:34:17Z",
+        "Size": 46618882
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:14Z",
+        "ContentType": "application/vnd.android.package-archive",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_amd64.apk",
+        "Name": "updatecli_amd64.apk",
+        "UpdatedAt": "2026-12-15T11:34:16Z",
+        "Size": 47271862
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:14Z",
+        "ContentType": "application/vnd.android.package-archive",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_armv6.apk",
+        "Name": "updatecli_armv6.apk",
+        "UpdatedAt": "2026-12-15T11:34:16Z",
+        "Size": 43399272
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:13Z",
+        "ContentType": "application/vnd.android.package-archive",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_arm64.apk",
+        "Name": "updatecli_arm64.apk",
+        "UpdatedAt": "2026-12-15T11:34:15Z",
+        "Size": 41849797
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:12Z",
+        "ContentType": "application/zip",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_x86_64.zip",
+        "Name": "updatecli_Windows_x86_64.zip",
+        "UpdatedAt": "2026-12-15T11:34:14Z",
+        "Size": 46223719
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:11Z",
+        "ContentType": "application/zip",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Windows_arm64.zip",
+        "Name": "updatecli_Windows_arm64.zip",
+        "UpdatedAt": "2026-12-15T11:34:13Z",
+        "Size": 40393129
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:11Z",
+        "ContentType": "application/gzip",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_arm64.tar.gz",
+        "Name": "updatecli_Darwin_arm64.tar.gz",
+        "UpdatedAt": "2026-12-15T11:34:13Z",
+        "Size": 42328733
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:09Z",
+        "ContentType": "application/gzip",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm64.tar.gz",
+        "Name": "updatecli_Linux_arm64.tar.gz",
+        "UpdatedAt": "2026-12-15T11:34:11Z",
+        "Size": 40099523
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:09Z",
+        "ContentType": "application/gzip",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_x86_64.tar.gz",
+        "Name": "updatecli_Linux_x86_64.tar.gz",
+        "UpdatedAt": "2026-12-15T11:34:11Z",
+        "Size": 45118973
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:09Z",
+        "ContentType": "application/gzip",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Darwin_x86_64.tar.gz",
+        "Name": "updatecli_Darwin_x86_64.tar.gz",
+        "UpdatedAt": "2026-12-15T11:34:12Z",
+        "Size": 46230091
+      },
+      {
+        "CreatedAt": "2026-12-15T11:34:09Z",
+        "ContentType": "application/gzip",
+        "DownloadURL": "https://github.com/updatecli/updatecli/releases/download/v0.127.0/updatecli_Linux_arm.tar.gz",
+        "Name": "updatecli_Linux_arm.tar.gz",
+        "UpdatedAt": "2026-12-15T11:34:11Z",
+        "Size": 41612971
+      }
+    ],
+    "Author": " (github-actions[bot])",
+    "Description": "\n\n\n",
+    "URL": "https://github.com/updatecli/updatecli/releases/tag/v0.127.0",
+    "PublishedAt": "2026-12-15 11:34:23 +0000 UTC",
+    "UpdatedAt": "2026-12-15 11:34:23 +0000 UTC",
+    "Tag": "v0.127.0",
+    "Name": "v0.127.0"
+  },
+  "FrontMatters": "---\ntitle: \"v0.127.0\"\ndate: 2026-12-15 11:34:23 +0000 UTC\n---\n"
+}
