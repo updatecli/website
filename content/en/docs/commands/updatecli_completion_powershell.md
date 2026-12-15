@@ -34,17 +34,17 @@ updatecli completion powershell [flags]
 ### Options
 
 ```
-  -h, --help              help for powershell
-      --no-descriptions   disable completion descriptions
+  -h, --help[=true|false]              help for powershell
+      --no-descriptions[=true|false]   disable completion descriptions
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --debug                   Debug Output
-      --disable-version-check   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
-      --experimental            Enable Experimental mode
-      --unique-tmp-dir          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
+      --debug[=true|false]                   Debug Output
+      --disable-version-check[=true|false]   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
+      --experimental[=true|false]            Enable Experimental mode
+      --unique-tmp-dir[=true|false]          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
 ```
 
 ### SEE ALSO

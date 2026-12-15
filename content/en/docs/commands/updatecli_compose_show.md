@@ -22,26 +22,26 @@ updatecli compose show [flags]
 ### Options
 
 ```
-      --clean                            Remove updatecli working directory like '--clean=true'
-      --disable-prepare                  --disable-prepare skip the Updatecli 'prepare' stage
-      --disable-templating               Disable manifest templating
-      --disable-tls                      Disable TLS verification like '--disable-tls=true'
-  -f, --file string                      Define the update-compose file (default "updatecli-compose.yaml")
-  -h, --help                             help for show
-      --ignored-policy-ids stringArray   Filter policies to ignore by their policy IDs, accepted as a comma separated list
-      --labels stringArray               Filter pipelines to apply by their labels, accepted as a comma separated list (key:value)
-      --only-policy-ids stringArray      Filter policies to apply by their policy IDs, accepted as a comma separated list
-      --pipeline-ids stringArray         Filter pipelines to apply by their pipeline IDs, accepted a comma separated list
-      --relative-paths string            What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")
+      --clean[=true|false]                Remove updatecli working directory like '--clean=true'
+      --disable-prepare[=true|false]      --disable-prepare skip the Updatecli 'prepare' stage
+      --disable-templating[=true|false]   Disable manifest templating
+      --disable-tls[=true|false]          Disable TLS verification like '--disable-tls=true'
+  -f, --file string                       Define the update-compose file (default "updatecli-compose.yaml")
+  -h, --help[=true|false]                 help for show
+      --ignored-policy-ids stringArray    Filter policies to ignore by their policy IDs, accepted as a comma separated list
+      --labels stringArray                Filter pipelines to apply by their labels, accepted as a comma separated list (key:value)
+      --only-policy-ids stringArray       Filter policies to apply by their policy IDs, accepted as a comma separated list
+      --pipeline-ids stringArray          Filter pipelines to apply by their pipeline IDs, accepted a comma separated list
+      --relative-paths string             What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --debug                   Debug Output
-      --disable-version-check   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
-      --experimental            Enable Experimental mode
-      --unique-tmp-dir          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
+      --debug[=true|false]                   Debug Output
+      --disable-version-check[=true|false]   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
+      --experimental[=true|false]            Enable Experimental mode
+      --unique-tmp-dir[=true|false]          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
 ```
 
 ### SEE ALSO
