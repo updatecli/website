@@ -31,24 +31,24 @@ updatecli compose validate [flags]
 ### Options
 
 ```
-      --compose-only                     Validate the compose files only, without pulling policies or validating their manifests
-      --disable-templating               Disable manifest templating
-      --disable-tls                      Disable TLS verification like '--disable-tls=true'
-  -f, --file string                      Define the Updatecli compose file name (default "updatecli-compose.yaml")
-  -h, --help                             help for validate
-      --ignored-policy-ids stringArray   Filter policies to ignore by their policy IDs, accepted as a comma separated list
-      --only-policy-ids stringArray      Filter policies to validate by their policy IDs, accepted as a comma separated list
-      --relative-paths string            What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")
-      --strict                           Report warnings as errors
+      --compose-only[=true|false]         Validate the compose files only, without pulling policies or validating their manifests
+      --disable-templating[=true|false]   Disable manifest templating
+      --disable-tls[=true|false]          Disable TLS verification like '--disable-tls=true'
+  -f, --file string                       Define the Updatecli compose file name (default "updatecli-compose.yaml")
+  -h, --help[=true|false]                 help for validate
+      --ignored-policy-ids stringArray    Filter policies to ignore by their policy IDs, accepted as a comma separated list
+      --only-policy-ids stringArray       Filter policies to validate by their policy IDs, accepted as a comma separated list
+      --relative-paths string             What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")
+      --strict[=true|false]               Report warnings as errors
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --debug                   Debug Output
-      --disable-version-check   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
-      --experimental            Enable Experimental mode
-      --unique-tmp-dir          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
+      --debug[=true|false]                   Debug Output
+      --disable-version-check[=true|false]   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
+      --experimental[=true|false]            Enable Experimental mode
+      --unique-tmp-dir[=true|false]          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
 ```
 
 ### SEE ALSO
