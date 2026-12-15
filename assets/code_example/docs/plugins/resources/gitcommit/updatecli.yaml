@@ -41,3 +41,13 @@ conditions:
     spec:
       url: https://github.com/example/application.git
       hash: 69619610a3fac402931709dfbe89d113041c8776
+
+targets:
+  pin:
+    name: Pin the application commit in the build workflow
+    kind: file
+    sourceid: from-url
+    spec:
+      file: .github/workflows/build.yaml
+      matchpattern: 'example/application@([0-9a-f]{40})'
+      replacepattern: 'example/application@{{ source "from-url" }}'
