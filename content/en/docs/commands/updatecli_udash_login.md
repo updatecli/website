@@ -28,18 +28,18 @@ updatecli udash login app.updatecli.io
 ### Options
 
 ```
-      --api-url string   api-url defines the udash API URL, <url>/api/v1beta1 by default
-  -h, --help             help for login
-      --token string     token defines the Udash API token. Without it, Updatecli prompts for one
+      --api-url string      api-url defines the udash API URL, <url>/api/v1beta1 by default
+  -h, --help[=true|false]   help for login
+      --token string        token defines the Udash API token. Without it, Updatecli prompts for one
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --debug                   Debug Output
-      --disable-version-check   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
-      --experimental            Enable Experimental mode
-      --unique-tmp-dir          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
+      --debug[=true|false]                   Debug Output
+      --disable-version-check[=true|false]   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
+      --experimental[=true|false]            Enable Experimental mode
+      --unique-tmp-dir[=true|false]          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
 ```
 
 ### SEE ALSO

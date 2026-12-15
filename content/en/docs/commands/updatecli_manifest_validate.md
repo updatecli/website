@@ -30,23 +30,23 @@ updatecli manifest validate [flags]
 ### Options
 
 ```
-  -c, --config stringArray          Sets config file or directory. By default, Updatecli looks for a file named 'updatecli.yaml' or a directory named 'updatecli.d'
-      --disable-templating          Disable manifest templating
-  -h, --help                        help for validate
-      --relative-paths string       What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")
-      --secrets stringArray         Sets secrets file uses for templating
-      --strict                      Report warnings as errors
-  -v, --values stringArray          Sets values file uses for templating
-  -i, --values-inline stringArray   Sets inline values uses for templating, accepted valid json/yaml string
+  -c, --config stringArray                Sets config file or directory. By default, Updatecli looks for a file named 'updatecli.yaml' or a directory named 'updatecli.d'
+      --disable-templating[=true|false]   Disable manifest templating
+  -h, --help[=true|false]                 help for validate
+      --relative-paths string             What the relative paths of a manifest resolve against: "workingdirectory" or "manifest" (env: UPDATECLI_RELATIVE_PATHS) (default "workingdirectory")
+      --secrets stringArray               Sets secrets file uses for templating
+      --strict[=true|false]               Report warnings as errors
+  -v, --values stringArray                Sets values file uses for templating
+  -i, --values-inline stringArray         Sets inline values uses for templating, accepted valid json/yaml string
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --debug                   Debug Output
-      --disable-version-check   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
-      --experimental            Enable Experimental mode
-      --unique-tmp-dir          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
+      --debug[=true|false]                   Debug Output
+      --disable-version-check[=true|false]   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
+      --experimental[=true|false]            Enable Experimental mode
+      --unique-tmp-dir[=true|false]          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
 ```
 
 ### SEE ALSO
