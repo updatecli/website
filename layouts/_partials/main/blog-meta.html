@@ -5,7 +5,14 @@
        output, out of the reading time. Hugo's default counts 213 words per minute. */ -}}
 {{ $readingTime := .ReadingTime -}}
 {{ if strings.Contains .Content "<details" -}}
-  {{ $words := .Content | replaceRE `(?s)<details.*?</details>` "" | plainify | countwords -}}
+  {{- /* Strip innermost blocks (no "<details" inside) a few times, so nested
+         blocks go as a whole: a single lazy match would stop at the inner
+         closing tag and keep the rest of the outer block. */ -}}
+  {{ $content := .Content -}}
+  {{ range seq 5 -}}
+    {{ $content = $content | replaceRE `<details(?:[^<]|<[^d]|<d[^e]|<de[^t]|<det[^a]|<deta[^i]|<detai[^l]|<detail[^s])*?</details>` "" -}}
+  {{ end -}}
+  {{ $words := $content | plainify | countwords -}}
   {{ $readingTime = math.Max 1 (math.Ceil (div (float $words) 213)) | int -}}
 {{ end -}}
 <p>
