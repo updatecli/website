@@ -45,7 +45,7 @@ Bonus point: it doesn't burn tokens every time it runs. I only pay for AI when a
 So I use an AI agent to analyse my Git repositories and suggest and maintain Updatecli manifests, and Updatecli checks what the agent writes with a dry run.
 This combines the two worlds.
 
-```kroki {type=mermaid}
+```kroki {type=mermaid alt="Flow diagram: once, with AI, an AI agent writes Updatecli manifests and checks them with a dry run. Every day in CI, Updatecli reads versions from registries, GitHub and other APIs and opens a pull request for review."}
 %%{init: {"theme": "base", "flowchart": {"curve": "basis", "padding": 14, "htmlLabels": false}, "themeVariables": {"fontFamily": "arial", "fontSize": "15px", "lineColor": "#8c96a3", "textColor": "#5b6573", "edgeLabelBackground": "#f4f9ff", "clusterBkg": "#f4f9ff", "clusterBorder": "#b9c7d6", "titleColor": "#1b1f24"}, "themeCSS": "text, span, p { font-family: Arial, Helvetica, sans-serif !important; } .edgeLabel rect, .labelBkg { fill: #f4f9ff !important; opacity: 1 !important; }"}}%%
 flowchart LR
   subgraph once["Once, with AI"]
