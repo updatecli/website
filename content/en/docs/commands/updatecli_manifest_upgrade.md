@@ -23,8 +23,8 @@ updatecli manifest upgrade [flags]
 
 ```
   -c, --config stringArray         Sets config file or directory. By default, Updatecli looks for a file named 'updatecli.yaml' or a directory named 'updatecli.d'
-  -h, --help                       help for upgrade
-  -i, --in-place                   Write updated Updatecli manifest back to the same file instead of stdout
+  -h, --help[=true|false]          help for upgrade
+  -i, --in-place[=true|false]      Write updated Updatecli manifest back to the same file instead of stdout
       --labels stringArray         Filter pipelines to apply by their labels, accepted as a comma separated list (key:value)
       --pipeline-ids stringArray   Filter pipelines to apply by their IDs, accepted a comma separated list
 ```
@@ -32,10 +32,10 @@ updatecli manifest upgrade [flags]
 ### Options inherited from parent commands
 
 ```
-      --debug                   Debug Output
-      --disable-version-check   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
-      --experimental            Enable Experimental mode
-      --unique-tmp-dir          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
+      --debug[=true|false]                   Debug Output
+      --disable-version-check[=true|false]   Disable version check (env: UPDATECLI_DISABLE_VERSION_CHECK)
+      --experimental[=true|false]            Enable Experimental mode
+      --unique-tmp-dir[=true|false]          Use a unique temporary directory to allow running multiple Updatecli instances in parallel
 ```
 
 ### SEE ALSO
