@@ -1,7 +1,7 @@
 ---
 title: "AI meets an update policy engine"
 description: "Why I pair AI agents with Updatecli to find and update outdated information in Git repositories, and the AI skill I built for it."
-date: 2026-12-11T00:00:00+00:00
+date: 2026-12-17T00:00:00+00:00
 Draft: false
 weight: 50
 images: []
