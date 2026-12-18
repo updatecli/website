@@ -38,7 +38,7 @@ jobs:
       # releasepost is required by the Updatecli
       #   * policy ghcr.io/updatecli/policies/releasepost/releasepost
       - name: "Install Releasepost"
-        uses: "updatecli/releasepost-action@864390bddae97db06ee881ab4a08d159b4464643" # v0.5.0
+        uses: updatecli/releasepost-action@e139e9250aeb1ca3c5cfa5f36a260ddb1ec251b7 # v0.6.0
       - name: "Run updatecli"
         run: updatecli compose apply --clean-git-branches=true ${{ matrix.apply_args }} --experimental
         env:
