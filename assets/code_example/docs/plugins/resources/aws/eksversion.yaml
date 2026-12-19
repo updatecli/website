@@ -1,0 +1,33 @@
+sources:
+  # Latest Kubernetes version in standard support
+  latest:
+    kind: aws/eksversion
+    spec:
+      region: us-east-2
+      status: standard
+
+  # Version EKS uses by default for new clusters
+  default:
+    kind: aws/eksversion
+    spec:
+      region: us-east-2
+      defaultonly: true
+
+conditions:
+  # Fails once the pinned version leaves standard support
+  stillInStandardSupport:
+    kind: aws/eksversion
+    disablesourceinput: true
+    spec:
+      region: us-east-2
+      status: standard
+      version: "1.33"
+
+targets:
+  cluster:
+    name: Bump EKS cluster version
+    kind: hcl
+    sourceid: latest
+    spec:
+      file: eks.tf
+      path: resource.aws_eks_cluster.main.version
