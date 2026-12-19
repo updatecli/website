@@ -4,8 +4,8 @@
 
 [build.environment]
   HUGO_VERSION = "0.169.0"
-  NODE_VERSION = "24.22.3"
-  NPM_VERSION = "12.2.1"
+  NODE_VERSION = "24.24.0"
+  NPM_VERSION = "12.2.3"
 
 [context.production]
   command = "npm run build"

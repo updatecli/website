@@ -16,10 +16,10 @@
     "docs": "updatecli docs -d ./content/en/docs/commands"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.3.0",
-    "@fontsource/orbitron": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
-    "@tabler/icons": "^3.51.0",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@tabler/icons": "^3.58.0",
     "@thulite/doks-core": "^1.9.4",
     "@thulite/images": "^3.3.4",
     "@thulite/inline-svg": "^1.2.2",
@@ -27,7 +27,7 @@
     "thulite": "^2.6.5"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
-    "vite": "^8.3.8"
+    "prettier": "^3.10.2",
+    "vite": "^8.4.2"
   }
 }

@@ -1,5 +1,5 @@
 policies:
   - name: Rust dependencies
-    policy: ghcr.io/updatecli/policies/autodiscovery/cargo:0.10.0@sha256:cbd79db106968e8c9732082b300fc580d2837165b0e49e0668ec1d811242c665
+    policy: ghcr.io/updatecli/policies/autodiscovery/cargo:0.11.0@sha256:e38c109e268e0dae3a4c46a5dc2f0b0f4300c273b58b8dafdafd6de597744f34
     values:
       - values.yaml
