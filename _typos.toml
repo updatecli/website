@@ -14,4 +14,4 @@ extend-exclude = [
 ]
 
 [default]
-extend-ignore-identifiers-re = ["equirements", "stderr"]
+extend-ignore-identifiers-re = ["equirements", "stderr", "^detai$"]
