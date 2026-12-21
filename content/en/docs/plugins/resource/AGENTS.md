@@ -159,9 +159,9 @@ It reads `content/en/schema/latest/policy/manifest/config.json`, matching the se
 against `properties.<stage>.additionalProperties.oneOf[].properties.kind.enum[0]`. Consequences:
 
 - A kind absent from that JSON renders an **empty table, silently** (no build error). New plugins
-  (`gitcommit` at the time of writing) are absent until the `chore: update Updatecli jsonschema`
-  bot regenerates it. When that happens, say so on the page and add a hand-written table as a
-  stopgap.
+  are absent until the `chore: update Updatecli jsonschema` bot regenerates it after the next
+  Updatecli release. Keep the shortcode anyway and do not add a hand-written table as a
+  stopgap: the maintainers prefer an empty table that fills in on its own.
 - The first argument is `"sources"` on every page, including condition-only and target-only ones.
   The three schemas are identical, so this is harmless; leave it alone.
 - Descriptions come from the Go doc comments on the `Spec` fields. **A wrong description is fixed
@@ -211,7 +211,7 @@ A clean build prints no `ERROR` lines. Check the warnings too - `unterminated li
 
 ## Writing style
 
-The repository-wide rule in the root [CLAUDE.md](/CLAUDE.md) applies to every page you
+The repository-wide rule in the root [AGENTS.md](/AGENTS.md) applies to every page you
 write here: **no em dashes (`—`) and no en dashes (`–`)**. Use a comma, parentheses,
 or a standard hyphen (`-`) instead. The only exception is Updatecli output quoted
 verbatim inside a `[source,text]` block, which must match what the binary prints.
