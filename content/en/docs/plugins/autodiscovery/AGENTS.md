@@ -184,7 +184,7 @@ among its siblings in the sidebar.
 
 ## Writing style
 
-The repository-wide rule in the root [CLAUDE.md](/CLAUDE.md) applies to every page you
+The repository-wide rule in the root [AGENTS.md](/AGENTS.md) applies to every page you
 write here: **no em dashes (`—`) and no en dashes (`–`)**. Use a comma, parentheses,
 or a standard hyphen (`-`) instead. The only exception is Updatecli output quoted
 verbatim inside a `[source,text]` block, which must match what the binary prints.
