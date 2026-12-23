@@ -11,7 +11,7 @@
         },
         "changelog": {
             "type": "string",
-            "description": "Changelog is the URL of the policy changelog"
+            "description": "Changelog is the URL of the policy changelog, a markdown file with a \"## \u003cversion\u003e\" section per version"
         },
         "description": {
             "type": "string",
@@ -26,7 +26,7 @@
                 "type": "string"
             },
             "type": "array",
-            "description": "Licenses is the policy license"
+            "description": "Licenses lists the SPDX license expressions of the policy, such as \"Apache-2.0\".\nThey all apply: the published annotation joins them with \"AND\"."
         },
         "source": {
             "type": "string",
