@@ -35,10 +35,22 @@ include::content/en/docs/plugins/_actionScm.adoc[]
 
 {{< resourceparameters "actions" "gitea/pullrequest" >}}
 
-The spec is small - `title`, `body`, and `assignees`, on top of the identity fields inherited from the scm. Labels, reviewers, and merge automation are not exposed by this plugin.
+The spec supports `title`, `body`, `assignees`, `reviewers`, and merge options, on top of the identity fields inherited from the scm. Labels are not exposed by this plugin.
 
 `body`:: Replaces the description Updatecli generates from the pipeline run. Useful to add context a reviewer needs, such as a changelog URL.
 `assignees`:: Gitea usernames, who must have access to the repository. They are set when the pull request is created and not reapplied afterwards.
+`reviewers`:: Gitea usernames to request a review from. Requests are added when target changes create or update a pull request; existing reviews or requests are left unchanged.
+
+=== Merge behavior
+
+`merge.strategy` controls auto-merge:
+
+* `manual` (default): Updatecli does not request auto-merge.
+* `auto`: Updatecli requests server-side auto-merge (Gitea 1.22+ or Forgejo 8+). Configure required checks and branch protections on the repository, as merging may be immediate once conditions are met.
+
+`mergemethod` selects the merge method used with `merge.strategy: auto` (`merge`, `rebase`, `rebase-merge`, `squash`, `fast-forward-only`, or empty to use the repository default).
+
+`merge.deletebranch`:: When `true`, the source branch is deleted after the pull request is merged. Only used when `merge.strategy` is `auto`. Default: `false`.
 
 === Updating an existing pull request
 
