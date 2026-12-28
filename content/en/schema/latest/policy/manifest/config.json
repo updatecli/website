@@ -12010,11 +12010,11 @@
                                     },
                                     "depth": {
                                         "type": "integer",
-                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  0, which means no limit"
+                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  0, which means no limit\n\nremark:\n  * the changelog lists the commits since the previous hash only if all of them were fetched."
                                     },
                                     "url": {
                                         "type": "string",
-                                        "description": "\"url\" defines the Git repository URL to clone.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
+                                        "description": "\"url\" defines the Git repository URL to clone.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * only a source with \"url\" returns a changelog: the commits between the previous and the new hash,\n    plus a link to compare them on github.com, gitlab.com, codeberg.org or gitea.com.\n  * the changelog of a private repository also appears in public pull requests,\n    use \"--disable-changelog\" to leave it out.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
                                     },
                                     "username": {
                                         "type": "string",
@@ -14097,7 +14097,7 @@
                                     },
                                     "url": {
                                         "type": "string",
-                                        "description": "\"url\" defines the Git repository URL to use for fetching Git tags.\n\ncompatible:\n  * source\n  * condition\n  * target\n\nremark:\n  * with the ssh protocol, the user must be allowed to clone the repository\n    with their local ssh configuration.\n  * \"url\" is not needed when the repository is provided by \"path\" or by a \"scmid\".\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * set \"lsremote\" to list the tags without cloning the repository. \"url\" is then required.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
+                                        "description": "\"url\" defines the Git repository URL to use for fetching Git tags.\n\ncompatible:\n  * source\n  * condition\n  * target\n\nremark:\n  * with the ssh protocol, the user must be allowed to clone the repository\n    with their local ssh configuration.\n  * \"url\" is not needed when the repository is provided by \"path\" or by a \"scmid\".\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * set \"lsremote\" to list the tags without cloning the repository. \"url\" is then required.\n  * only a source with \"url\" returns a changelog: the commits between the previous and the new tag,\n    plus a link to compare them on github.com, gitlab.com, codeberg.org or gitea.com.\n  * the changelog of a private repository also appears in public pull requests,\n    use \"--disable-changelog\" to leave it out.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
                                     },
                                     "username": {
                                         "type": "string",
@@ -14113,11 +14113,11 @@
                                     },
                                     "lsremote": {
                                         "type": "boolean",
-                                        "description": "\"lsremote\" lists the remote tags without cloning the repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false\n\nremark:\n  * \"lsremote\" requires \"url\".\n  * \"lsremote\" cannot be used with \"path\" or \"age\".\n  * tags are sorted alphabetically, like `git ls-remote --refs --tags`.\n    The default version filter \"latest\" then returns the last tag in alphabetical order,\n    so another version filter such as semver may be needed to get the expected tag."
+                                        "description": "\"lsremote\" lists the remote tags without cloning the repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false\n\nremark:\n  * \"lsremote\" requires \"url\".\n  * \"lsremote\" cannot be used with \"path\" or \"age\".\n  * tags are sorted alphabetically, like `git ls-remote --refs --tags`.\n    The default version filter \"latest\" then returns the last tag in alphabetical order,\n    so another version filter such as semver may be needed to get the expected tag.\n  * the changelog then only links to the comparison page, as listing commits needs a clone."
                                     },
                                     "depth": {
                                         "type": "integer",
-                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n  * target\n\ndefault:\n  0, which means no limit\n\nremark:\n  * Updatecli cannot find tags that are not included in the fetched commits."
+                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n  * target\n\ndefault:\n  0, which means no limit\n\nremark:\n  * Updatecli cannot find tags that are not included in the fetched commits.\n  * the changelog lists the commits since the previous tag only if all of them were fetched."
                                     }
                                 },
                                 "additionalProperties": false,
@@ -22955,11 +22955,11 @@
                                     },
                                     "depth": {
                                         "type": "integer",
-                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  0, which means no limit"
+                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  0, which means no limit\n\nremark:\n  * the changelog lists the commits since the previous hash only if all of them were fetched."
                                     },
                                     "url": {
                                         "type": "string",
-                                        "description": "\"url\" defines the Git repository URL to clone.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
+                                        "description": "\"url\" defines the Git repository URL to clone.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * only a source with \"url\" returns a changelog: the commits between the previous and the new hash,\n    plus a link to compare them on github.com, gitlab.com, codeberg.org or gitea.com.\n  * the changelog of a private repository also appears in public pull requests,\n    use \"--disable-changelog\" to leave it out.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
                                     },
                                     "username": {
                                         "type": "string",
@@ -25114,7 +25114,7 @@
                                     },
                                     "url": {
                                         "type": "string",
-                                        "description": "\"url\" defines the Git repository URL to use for fetching Git tags.\n\ncompatible:\n  * source\n  * condition\n  * target\n\nremark:\n  * with the ssh protocol, the user must be allowed to clone the repository\n    with their local ssh configuration.\n  * \"url\" is not needed when the repository is provided by \"path\" or by a \"scmid\".\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * set \"lsremote\" to list the tags without cloning the repository. \"url\" is then required.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
+                                        "description": "\"url\" defines the Git repository URL to use for fetching Git tags.\n\ncompatible:\n  * source\n  * condition\n  * target\n\nremark:\n  * with the ssh protocol, the user must be allowed to clone the repository\n    with their local ssh configuration.\n  * \"url\" is not needed when the repository is provided by \"path\" or by a \"scmid\".\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * set \"lsremote\" to list the tags without cloning the repository. \"url\" is then required.\n  * only a source with \"url\" returns a changelog: the commits between the previous and the new tag,\n    plus a link to compare them on github.com, gitlab.com, codeberg.org or gitea.com.\n  * the changelog of a private repository also appears in public pull requests,\n    use \"--disable-changelog\" to leave it out.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
                                     },
                                     "username": {
                                         "type": "string",
@@ -25130,11 +25130,11 @@
                                     },
                                     "lsremote": {
                                         "type": "boolean",
-                                        "description": "\"lsremote\" lists the remote tags without cloning the repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false\n\nremark:\n  * \"lsremote\" requires \"url\".\n  * \"lsremote\" cannot be used with \"path\" or \"age\".\n  * tags are sorted alphabetically, like `git ls-remote --refs --tags`.\n    The default version filter \"latest\" then returns the last tag in alphabetical order,\n    so another version filter such as semver may be needed to get the expected tag."
+                                        "description": "\"lsremote\" lists the remote tags without cloning the repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false\n\nremark:\n  * \"lsremote\" requires \"url\".\n  * \"lsremote\" cannot be used with \"path\" or \"age\".\n  * tags are sorted alphabetically, like `git ls-remote --refs --tags`.\n    The default version filter \"latest\" then returns the last tag in alphabetical order,\n    so another version filter such as semver may be needed to get the expected tag.\n  * the changelog then only links to the comparison page, as listing commits needs a clone."
                                     },
                                     "depth": {
                                         "type": "integer",
-                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n  * target\n\ndefault:\n  0, which means no limit\n\nremark:\n  * Updatecli cannot find tags that are not included in the fetched commits."
+                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n  * target\n\ndefault:\n  0, which means no limit\n\nremark:\n  * Updatecli cannot find tags that are not included in the fetched commits.\n  * the changelog lists the commits since the previous tag only if all of them were fetched."
                                     }
                                 },
                                 "additionalProperties": false,
@@ -34323,11 +34323,11 @@
                                     },
                                     "depth": {
                                         "type": "integer",
-                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  0, which means no limit"
+                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  0, which means no limit\n\nremark:\n  * the changelog lists the commits since the previous hash only if all of them were fetched."
                                     },
                                     "url": {
                                         "type": "string",
-                                        "description": "\"url\" defines the Git repository URL to clone.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
+                                        "description": "\"url\" defines the Git repository URL to clone.\n\ncompatible:\n  * source\n  * condition\n\nremark:\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * only a source with \"url\" returns a changelog: the commits between the previous and the new hash,\n    plus a link to compare them on github.com, gitlab.com, codeberg.org or gitea.com.\n  * the changelog of a private repository also appears in public pull requests,\n    use \"--disable-changelog\" to leave it out.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
                                     },
                                     "username": {
                                         "type": "string",
@@ -36554,7 +36554,7 @@
                                     },
                                     "url": {
                                         "type": "string",
-                                        "description": "\"url\" defines the Git repository URL to use for fetching Git tags.\n\ncompatible:\n  * source\n  * condition\n  * target\n\nremark:\n  * with the ssh protocol, the user must be allowed to clone the repository\n    with their local ssh configuration.\n  * \"url\" is not needed when the repository is provided by \"path\" or by a \"scmid\".\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * set \"lsremote\" to list the tags without cloning the repository. \"url\" is then required.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
+                                        "description": "\"url\" defines the Git repository URL to use for fetching Git tags.\n\ncompatible:\n  * source\n  * condition\n  * target\n\nremark:\n  * with the ssh protocol, the user must be allowed to clone the repository\n    with their local ssh configuration.\n  * \"url\" is not needed when the repository is provided by \"path\" or by a \"scmid\".\n  * \"url\" overrides \"path\" and the working directory provided by the scm configuration.\n  * set \"lsremote\" to list the tags without cloning the repository. \"url\" is then required.\n  * only a source with \"url\" returns a changelog: the commits between the previous and the new tag,\n    plus a link to compare them on github.com, gitlab.com, codeberg.org or gitea.com.\n  * the changelog of a private repository also appears in public pull requests,\n    use \"--disable-changelog\" to leave it out.\n\nexample:\n  * url: git@github.com:updatecli/updatecli.git\n  * url: https://github.com/updatecli/updatecli.git"
                                     },
                                     "username": {
                                         "type": "string",
@@ -36570,11 +36570,11 @@
                                     },
                                     "lsremote": {
                                         "type": "boolean",
-                                        "description": "\"lsremote\" lists the remote tags without cloning the repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false\n\nremark:\n  * \"lsremote\" requires \"url\".\n  * \"lsremote\" cannot be used with \"path\" or \"age\".\n  * tags are sorted alphabetically, like `git ls-remote --refs --tags`.\n    The default version filter \"latest\" then returns the last tag in alphabetical order,\n    so another version filter such as semver may be needed to get the expected tag."
+                                        "description": "\"lsremote\" lists the remote tags without cloning the repository.\n\ncompatible:\n  * source\n  * condition\n\ndefault:\n  false\n\nremark:\n  * \"lsremote\" requires \"url\".\n  * \"lsremote\" cannot be used with \"path\" or \"age\".\n  * tags are sorted alphabetically, like `git ls-remote --refs --tags`.\n    The default version filter \"latest\" then returns the last tag in alphabetical order,\n    so another version filter such as semver may be needed to get the expected tag.\n  * the changelog then only links to the comparison page, as listing commits needs a clone."
                                     },
                                     "depth": {
                                         "type": "integer",
-                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n  * target\n\ndefault:\n  0, which means no limit\n\nremark:\n  * Updatecli cannot find tags that are not included in the fetched commits."
+                                        "description": "\"depth\" limits the number of commits fetched from the Git repository.\n\ncompatible:\n  * source\n  * condition\n  * target\n\ndefault:\n  0, which means no limit\n\nremark:\n  * Updatecli cannot find tags that are not included in the fetched commits.\n  * the changelog lists the commits since the previous tag only if all of them were fetched."
                                     }
                                 },
                                 "additionalProperties": false,
