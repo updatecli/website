@@ -3,7 +3,7 @@ title: "Environment variables"
 description: "Every environment variable Updatecli reads: credentials, flag defaults, proxy settings, CI detection, and the variables it passes to shell scripts."
 lead: "What Updatecli reads from the environment"
 date: 2026-07-30T10:00:00+02:00
-lastmod: 2026-07-30T10:00:00+02:00
+lastmod: 2026-12-23T10:00:00+02:00
 draft: false
 images: []
 menu:
@@ -123,7 +123,7 @@ An invalid `UPDATECLI_RELATIVE_PATHS` value is not ignored: the run fails with
 
 | `UPDATECLI_DISABLE_CHANGELOG`
 | `--disable-changelog`
-| Skip changelog retrieval. Saves API calls.
+| Skip changelog retrieval. Saves API calls, and keeps the changelog of a private dependency out of pull requests and reports.
 
 | `UPDATECLI_DISABLE_VERSION_CHECK`
 | `--disable-version-check`

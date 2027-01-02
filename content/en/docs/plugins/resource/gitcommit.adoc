@@ -3,7 +3,7 @@ title: "Git Commit"
 description: "Retrieve the latest commit hash of a Git branch, or check that a commit exists"
 lead: "kind: gitcommit"
 date: 2026-07-29T10:00:00+02:00
-lastmod: 2026-12-11T10:00:00+02:00
+lastmod: 2026-12-23T10:00:00+02:00
 draft: false
 images: []
 menu:
@@ -31,7 +31,7 @@ plugins:
 The `gitcommit` resource works with commit hashes rather than versions (useful for pinning an action, a submodule, or a base image to an exact commit instead of a moving branch).
 
 **source**::
-Returns the latest commit hash of `branch`, or of the repository's current `HEAD` when `branch` is unset.
+Returns the latest commit hash of `branch`, or of the repository's current `HEAD` when `branch` is unset. With a `url`, pull requests and reports also list the commits since the previous one.
 
 **condition**::
 Checks that a commit exists in the repository (`hash` when set, otherwise the source output).
